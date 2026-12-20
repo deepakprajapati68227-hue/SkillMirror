@@ -119,12 +119,21 @@ function initial(user: User): State {
     bookmarks: [],
     ...user.state,
   };
-  if (user.id === "demo")
+  if (user.id === "demo") {
+    // Retire the previous demo once per browser. Keep later demo sessions intact.
+    try {
+      const marker = "skillmirror.demo.reset.20261220";
+      if (!localStorage.getItem(marker)) {
+        for (const key of Object.values(keys)) localStorage.removeItem(key);
+        localStorage.setItem(marker, "done");
+      }
+    } catch {}
     for (const [k, v] of Object.entries(keys))
       try {
         const value = localStorage.getItem(v);
         if (value) data[k] = JSON.parse(value);
       } catch {}
+  }
   for (const r of Object.keys(catalog))
     if (!originals.includes(r)) delete catalog[r];
   for (const [r, c] of Object.entries(data.courses)) install(r, c);

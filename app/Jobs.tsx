@@ -76,7 +76,7 @@ export function Jobs({
     [current, select] = useState<Job>(),
     [proposal, preview] = useState<Course>(),
     [resume, report] = useState<Record<string, string[]>>(),
-    [target, aim] = useState("");
+    [target, aim] = useState(jobs.find((j) => j.plan === active)?.id || "");
   const { degree, branch, semester, year, level, goal } = profile;
   const student = {
     degree,
@@ -127,17 +127,38 @@ export function Jobs({
     select(undefined);
     try {
       if (view === 15) {
-        report(
-          await learn(
-            "resume",
-            {
-              resume: body,
-              target: jobs.find((j) => j.id === target)?.fit || active,
-            },
-            undefined,
-            file,
-          ),
+        const job = jobs.find((j) => j.id === target);
+        const result = await learn(
+          "resume",
+          {
+            resume: body,
+            target: job
+              ? {
+                  title: job.fit.title,
+                  required: job.fit.required,
+                  formal: job.fit.formal,
+                }
+              : active,
+          },
+          undefined,
+          file,
         );
+        if (job) {
+          if (
+            result.assessment?.length !== job.fit.required.length ||
+            result.resumeFormal?.length !== job.fit.formal.length
+          )
+            throw Error();
+          save({
+            ...job,
+            fit: {
+              ...job.fit,
+              assessment: result.assessment,
+              resumeFormal: result.resumeFormal,
+            },
+          });
+        }
+        report(result);
       } else {
         const source = body.trim() || file ? "" : url.trim();
         const result: Fit = await learn(
@@ -243,6 +264,21 @@ export function Jobs({
   const saved = current && jobs.some((j) => j.id === current.id);
   const assessed = fit?.assessment || [];
   const evidenceCount = assessed.filter((a) => a.status === "Evidence").length;
+  const formal = fit?.resumeFormal;
+  const criteria = [...assessed, ...(formal || [])];
+  const points = criteria.reduce(
+    (sum, a) =>
+      sum + (a.status === "Evidence" ? 1 : a.status === "Partial" ? 0.5 : 0),
+    0,
+  );
+  const gaps = assessed.filter((a) => a.status !== "Evidence");
+  const complete = !!formal && gaps.length === 0;
+  function clearResult() {
+    select(undefined);
+    report(undefined);
+    preview(undefined);
+    warn("");
+  }
   return (
     <article className="jobs">
       <h2>
@@ -349,26 +385,50 @@ export function Jobs({
           ) : (
             <label>
               Compare with
-              <select value={target} onChange={(e) => aim(e.target.value)}>
-                <option value="">{active}</option>
+              <select
+                disabled={busy}
+                value={target}
+                onChange={(e) => {
+                  clearResult();
+                  aim(e.target.value);
+                }}
+              >
+                <option value="">General review · {active}</option>
                 {jobs.map((j) => (
                   <option key={j.id} value={j.id}>
                     {j.fit.title} · {j.fit.company}
                   </option>
                 ))}
               </select>
+              <small>
+                {target
+                  ? "The score and requirement notes will be saved with this opening. You can preview a revised roadmap before confirming."
+                  : "Select a saved opening for an eligibility score and a roadmap focused on missing skills."}
+              </small>
             </label>
           )}
           <label>
             {view === 13 ? "Job description" : "Resume text"}
             <textarea
+              disabled={busy}
               rows={6}
               maxLength={16500}
               value={body}
-              onChange={(e) => type(e.target.value)}
+              onChange={(e) => {
+                clearResult();
+                type(e.target.value);
+              }}
             />
           </label>
-          {upload(file, attach)}
+          <fieldset
+            disabled={busy}
+            style={{ border: 0, padding: 0, margin: 0 }}
+          >
+            {upload(file, (f) => {
+              clearResult();
+              attach(f);
+            })}
+          </fieldset>
           {view === 13 && (
             <label>
               Relevant skills, projects and experience
@@ -408,7 +468,7 @@ export function Jobs({
         <section className="learnNote">
           {lines("Skills in your resume", resume.skills)}
           {lines("Evidence", resume.evidence)}
-          {lines("Skills to demonstrate", resume.gaps)}
+          {!fit && lines("Skills to demonstrate", resume.gaps)}
           {lines("Suggested edits", resume.improvements)}
         </section>
       )}
@@ -427,8 +487,61 @@ export function Jobs({
                 Check original listing
               </a>
             )}
-          {lines("Formal requirements", fit.formal)}
-          <p>{fit.eligibility}</p>
+          {formal ? (
+            <>
+              <h3>
+                Resume eligibility score ·{" "}
+                {Math.round((100 * points) / criteria.length)}%
+              </h3>
+              <progress
+                aria-label="Resume eligibility score"
+                value={points}
+                max={criteria.length}
+              />
+              <p>
+                {points} of {criteria.length} points across required skills and
+                formal requirements. Evidence earns 1 point, partial evidence ½
+                and unknown 0. Preferred skills are excluded.
+              </p>
+              <small>
+                This measures resume evidence only. The employer decides
+                eligibility.
+              </small>
+              {formal.length > 0 && <h4>Formal requirements</h4>}
+              {formal.map((a, i) => (
+                <details key={i} className="evidence">
+                  <summary>
+                    {fit.formal[i]}{" "}
+                    <small data-found={a.status === "Evidence"}>
+                      {a.status}
+                    </small>
+                  </summary>
+                  <p>{a.reason}</p>
+                </details>
+              ))}
+              {complete ? (
+                <p>
+                  Your resume covers all required skills. No new skill roadmap
+                  is needed. Check any outstanding formal requirements
+                  separately.
+                </p>
+              ) : (
+                lines(
+                  "Skills for your revised roadmap",
+                  gaps.map((a) => a.skill),
+                )
+              )}
+            </>
+          ) : (
+            <>
+              {lines("Formal requirements", fit.formal)}
+              <p>{fit.eligibility}</p>
+              <small>
+                Save this opening and select it in Resume review to get an
+                eligibility score.
+              </small>
+            </>
+          )}
           <div className="skillComparison">
             {lines("Required skills", fit.required)}
             {lines("Preferred skills", fit.preferred)}
@@ -468,14 +581,27 @@ export function Jobs({
                 Open preparation plan
               </button>
             )}
-            <button className="primary" disabled={busy} onClick={generate}>
-              {busy ? "Preparing…" : current.plan ? "Regenerate preparation plan" : "Preview a roadmap"}
-            </button>
+            {!complete && (
+              <button className="primary" disabled={busy} onClick={generate}>
+                {busy
+                  ? "Preparing…"
+                  : formal
+                    ? "Preview roadmap for missing skills"
+                    : current.plan
+                      ? "Regenerate preparation plan"
+                      : "Preview a roadmap"}
+              </button>
+            )}
           </div>
           {proposal && (
             <section>
               <h3>Proposed roadmap for {fit.title}</h3>
-              {current.plan && <p>Confirming links this opening to the new plan. Your previous plan and progress stay saved.</p>}
+              {current.plan && (
+                <p>
+                  Confirming links this opening to the new plan. Your previous
+                  plan and progress stay saved.
+                </p>
+              )}
               {current.due && (
                 <p>
                   Your target date is {current.due}.{" "}

@@ -16,6 +16,7 @@ export type Fit = {
   preferred: string[];
   assessment: { skill: string; status: string; reason: string }[];
   eligibility: string;
+  resumeFormal?: { status: string; reason: string }[];
   interview: string[];
 };
 export type Job = {
