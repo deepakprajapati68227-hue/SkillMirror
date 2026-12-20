@@ -1,0 +1,151 @@
+.top .themeSwitch {
+  margin-left: auto;
+  flex: 0 0 44px;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.top .themeSwitch:hover {
+  border-color: var(--green);
+}
+.top .who {
+  margin-left: 0;
+}
+@media (max-width: 480px) {
+  .top {
+    gap: 8px;
+  }
+  .top .wordmark {
+    max-width: 36vw;
+  }
+  .top .who {
+    gap: 4px;
+    max-width: 23vw;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e191a;
+  --paper: #182827;
+  --ink: #edf6f1;
+  --muted: #b0c6be;
+  --green: #88e2bc;
+  --line: #354c48;
+  --frame: #435f58;
+  --frame-active: #74dbae;
+  --raised: #233936;
+  --selected: #254d41;
+  --gold-bg: #47371f;
+  --gold-text: #ffdb92;
+}
+
+[data-theme="dark"] {
+  & .wordmark {
+    filter: brightness(0) invert(95%);
+  }
+  & :focus-visible {
+    outline-color: var(--gold-text);
+  }
+  & :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+    background-color: var(--bg);
+    border-color: #607d74;
+    color: var(--ink);
+  }
+  & ::placeholder {
+    color: var(--muted);
+  }
+  & :is(.sample, .auth, .bench, .sheet, .routes button, .homePanel,
+    .goalRing strong, .lab, .flight, .conversation, .interviewer, .jobs,
+    .revision, .choice, blockquote, .skillTree button, .awards > div > div,
+    .mentor button, .homeActions button:not(.primary), .miraPanel, .terrain .sign) {
+    background-color: var(--paper);
+  }
+  & :is(.primary, .days .chosen, .agendaDays button[aria-pressed="true"],
+    .week .study, .ids span, .stopPin[data-done="true"] .pin) {
+    background-color: var(--green);
+    color: #0c3229;
+  }
+  & .chosen small {
+    color: #174e40;
+  }
+  & :is(.landing, .workspace) button.primary:hover:not(:disabled) {
+    background-color: #a8f2d3;
+  }
+  & :is(.landscape, .finish, .records, .terrain, .mentor, .nextLesson) {
+    background-color: #1d4039;
+    background-blend-mode: luminosity;
+    box-shadow: inset 0 0 0 5px #ffffff09;
+  }
+  & .nextLesson:after {
+    filter: brightness(.56) saturate(.8);
+  }
+  & .landscape:before {
+    background: #ffdfa0;
+  }
+  & .calendar {
+    background: #393427;
+  }
+  & .shelf {
+    background: #203441;
+  }
+  & :is(.drawer button[aria-current], .drawer button:hover, .navGroup [data-current="true"],
+    .demoButton:hover, button.choice:hover, .choice[aria-pressed="true"],
+    .roadTools [aria-pressed="true"], .skillTree button[data-done="true"],
+    .miraLog .mine, .miraPanel .suggest:hover, .miraPanel nav button:hover,
+    .flightInfo .homeLine button:hover, .finished, .workspace .task.finished,
+    .discoveryControls button:is(:hover, [aria-expanded="true"]), .win) {
+    background-color: var(--selected);
+    color: var(--ink);
+  }
+  & #discovery-settings,
+  & :is(.week span:not(.study), .speedSwitch, .walkthrough .tourHint,
+    .reviewVoice, .learnNote, .roadTools > div, .agendaDays button:not([aria-pressed="true"]),
+    .shortcuts button > svg:first-child, .awards .glyph, .exchange p) {
+    background-color: var(--raised);
+  }
+  & .sample li::before, & .dashboard .glyph {
+    background-color: var(--raised);
+  }
+  & :is(.miraPanel, .lessonIntro p, .sign small) {
+    color: var(--ink);
+  }
+  & :is(.lessonIntro > span, .learnNote > small, .miraPanel form small,
+    .awards [data-earned="false"] .glyph) {
+    color: var(--muted);
+  }
+  & :is(.sourceLinks summary, .coachCard summary, .labResult, .dashboard .glyph) {
+    color: var(--green);
+  }
+  & .recordBox strong {
+    color: #ffa899;
+  }
+  & :is(.sync, .awards [data-earned="true"],
+    .awards [data-earned="true"] .glyph, .terrain .stopPin[aria-current] .sign,
+    .shortcuts button:nth-of-type(2) > svg:first-child) {
+    background: var(--gold-bg);
+    color: var(--gold-text);
+  }
+  & .goalRing {
+    background: conic-gradient(var(--green) var(--amount), var(--line) 0);
+  }
+  & :is(.dashboard .coachCard, .skillTree) {
+    background: linear-gradient(125deg, var(--raised), var(--paper));
+  }
+  & .activityGrid span:not([data-count="1"], [data-count="2"], [data-count="3"]) {
+    background: var(--line);
+  }
+  /* The animated tour contains miniature, independently lit screen previews. */
+  & .featureTour {
+    color-scheme: light;
+    --ink: #162e2b;
+    --muted: #566961;
+    --green: #105b48;
+    --line: #dde4de;
+  }
+  & .ftPicker select {
+    color: #123c35;
+    background: white;
+  }
+}

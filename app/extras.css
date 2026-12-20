@@ -1,0 +1,668 @@
+.interviewer .portrait {
+  position: relative;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse at 50% 32%, #fff6dc, transparent 65%),
+    linear-gradient(120deg, #a9d4cb, #81a8b0);
+}
+.portrait canvas,
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.niaLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #153832;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.levels,
+.recordBox {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  align-items: center;
+}
+.levels label {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 135px;
+}
+.levels select {
+  width: 100%;
+}
+.elapsed {
+  display: block;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 14px;
+}
+.roundBar {
+  width: 100%;
+  height: 8px;
+  accent-color: #217c61;
+}
+.fluent {
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.awards [data-earned="false"] img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.dashboard .coachCard {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  gap: 32px;
+  margin: 22px 0;
+  padding: 24px;
+  background: linear-gradient(115deg, #f4fbf7, #fffdf6);
+}
+.coachCard h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.coachCard textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  margin: 10px 0;
+}
+.coachCard button,
+.sourceLinks a {
+  margin-top: 10px;
+}
+.coachCard small,
+.sourceLinks a {
+  display: block;
+}
+.sourceLinks {
+  width: 100%;
+  font-size: 14px;
+}
+.sourceLinks summary,
+.coachCard summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: #17634f;
+}
+.activityGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 10px 0;
+  max-width: 260px;
+}
+.activityGrid span {
+  background: #e2ece8;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 12px;
+  font-weight: 700;
+}
+.activityGrid [data-count="1"] {
+  background: #ade4ca;
+}
+.activityGrid [data-count="2"] {
+  background: #55b690;
+}
+.activityGrid [data-count="3"] {
+  background: #166753;
+  color: white;
+}
+.skillTree {
+  display: grid;
+  gap: 30px;
+  background: linear-gradient(#f2faf4, #fff9ed);
+  border-radius: 24px;
+  padding: 24px;
+  margin-top: 18px;
+}
+.skillTree > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.skillTree > div:not(:first-child):before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 25%;
+  width: 50%;
+  height: 14px;
+  border: 2px solid #85ad99;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+.skillTree > div:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 25%;
+  width: 50%;
+  height: 14px;
+  border: 2px solid #85ad99;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.skillTree button {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #b5d0c5;
+  border-radius: 16px;
+  gap: 6px;
+  padding: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.skillTree button:only-child {
+  grid-column: 1/-1;
+}
+.skillTree button[data-done="true"] {
+  background: #d5f2df;
+}
+.skillTree button[aria-current="step"] {
+  outline: 2px solid #167856;
+}
+.skillTree small {
+  font-size: 12px;
+}
+.roadTools > div {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px) {
+  .dashboard .coachCard {
+    grid-template-columns: 1fr;
+  }
+  .skillTree {
+    padding: 12px;
+  }
+  .skillTree > div {
+    gap: 8px;
+  }
+  .skillTree button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fluent {
+    transition: transform 0.22s ease;
+  }
+  button:hover .fluent {
+    transform: rotate(-7deg) scale(1.09);
+  }
+  .skillTree button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.workspace {
+  padding-bottom: 105px;
+}
+body .glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex: none;
+  color: inherit;
+}
+.dashboard .glyph,
+.awards .glyph {
+  background: #e4f0eb;
+  color: #176452;
+  border-radius: 10px;
+  flex: none;
+}
+.dashboard .glyph svg,
+.awards .glyph svg {
+  background: none;
+  padding: 0;
+  margin: 0;
+  width: 21px;
+  height: 21px;
+  color: inherit;
+}
+.awards [data-earned="false"] .glyph {
+  background: #eff1f1;
+  color: #697676;
+}
+.awards [data-earned="true"] .glyph {
+  border-radius: 50%;
+  background: #fff2d2;
+  color: #815611;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 4px #dbc18b;
+}
+.miraLaunch,
+.miraPanel header,
+.miraPanel button,
+.miraPanel nav,
+.miraPanel form > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button.miraLaunch {
+  position: fixed;
+  z-index: 75;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  right: clamp(14px, 3vw, 40px);
+  background: #103e37;
+  color: white;
+  border: 1px solid #34675d;
+  border-radius: 32px;
+  padding: 9px 19px 9px 12px;
+  box-shadow: 0 6px 20px #0c382d26;
+  font-weight: 750;
+}
+.miraPanel {
+  position: fixed;
+  inset: auto 18px calc(18px + env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  width: min(410px, calc(100vw - 36px));
+  height: min(630px, 91dvh);
+  max-height: 91dvh;
+  max-width: none;
+  background: white;
+  color: #163d36;
+  border: none;
+  padding: 0;
+  border-radius: 21px;
+  box-shadow: 0 20px 65px #081f2e36;
+  overflow: hidden;
+}
+.miraPanel[open] {
+  display: flex;
+  flex-direction: column;
+}
+.miraPanel::backdrop {
+  background: #102e291a;
+}
+.miraPanel header {
+  position: static;
+  padding: 14px 16px;
+  color: white;
+  background: #103e37;
+  flex: none;
+}
+.miraPanel header > div {
+  flex: 1;
+}
+.miraPanel small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.miraPanel header small {
+  color: #c8e3dc;
+}
+.miraPanel button {
+  padding: 8px;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border-radius: 10px;
+  border: 0;
+  justify-content: center;
+}
+.miraPanel header button:hover {
+  background: #ffffff20;
+}
+.miraLayout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.miraLog {
+  flex: 1;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.miraLog p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.miraLog h3 {
+  margin: 8px 0;
+}
+.miraLog .mine {
+  margin-left: 15%;
+  background: #e2f2ef;
+  padding: 10px 14px;
+  border-radius: 15px 15px 3px 15px;
+}
+.miraPanel .suggest {
+  border: 1px solid #cbdcd7;
+  margin: 6px 0;
+  text-align: left;
+}
+.miraPanel nav {
+  border-top: 1px solid #e1ebe7;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 5px;
+}
+.miraPanel .suggest:hover,
+.miraPanel nav button:hover {
+  background: #edf7f4;
+}
+.miraPanel form {
+  padding: 0 14px 13px;
+  margin: 0;
+}
+.miraPanel form > div {
+  border: 1px solid #91b4ac;
+  border-radius: 13px;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+.miraPanel form button {
+  background: #12594e;
+  color: white;
+}
+.miraPanel form textarea {
+  border: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  resize: none;
+  padding: 5px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+.miraPanel form small {
+  color: #53716c;
+}
+.recordBox canvas {
+  width: min(180px, 100%);
+  height: 40px;
+}
+.recordBox strong {
+  color: #a1392a;
+}
+.reviewVoice {
+  width: 100%;
+  padding: 12px;
+  border-left: 3px solid #267963;
+  background: #eff7f3;
+}
+.reviewVoice textarea {
+  width: 100%;
+}
+.interviewer .portrait {
+  isolation: isolate;
+  background: linear-gradient(100deg, #efebe0, #bfcfc9 66%, #899c96);
+}
+.portrait:before,
+.portrait:after {
+  content: "";
+  position: absolute;
+  inset: -5% 70% 12% -5%;
+  background: repeating-linear-gradient(90deg, #f8f9ed 0 36%, #b6c7c8 37% 41%);
+  filter: blur(5px);
+  z-index: -1;
+}
+.portrait:after {
+  inset: 8% -2% 0 77%;
+  background:
+    repeating-linear-gradient(0deg, #b9a38c 0 3%, transparent 3% 30%),
+    linear-gradient(90deg, #6a81783b, #5e594f40);
+  filter: blur(4px);
+}
+@media (max-width: 520px) {
+  .miraPanel {
+    inset: auto 6px max(6px, env(safe-area-inset-bottom)) auto;
+    width: calc(100vw - 12px);
+  }
+  button.miraLaunch {
+    padding: 6px 13px 6px 8px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .miraLaunch:hover svg {
+    transform: rotate(-9deg);
+  }
+  .miraLaunch svg {
+    transition: transform 0.18s;
+  }
+  .miraPanel[open] {
+    animation: openMira 0.22s ease-out;
+  }
+  .workspace {
+    animation: openMira 0.18s ease-out;
+  }
+  @keyframes openMira {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.miraPanel nav {
+  order: 0;
+}
+.miraPanel .miraLayout {
+  overflow: auto;
+}
+.miraPanel .miraLog {
+  min-height: 100px;
+}
+.miraPanel button:focus-visible,
+.miraLaunch:focus-visible {
+  outline: 3px solid #ce8b34;
+  outline-offset: 2px;
+}
+
+.learnNote {
+  padding: clamp(15px, 3vw, 28px);
+  margin: 18px 0;
+  border-left: 4px solid #237565;
+  background: #f0f7f4;
+  border-radius: 0 16px 16px 0;
+  overflow-wrap: anywhere;
+}
+.learnNote button,
+.jobs button,
+.customAnswer button,
+.revision button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 4px 6px 4px 0;
+}
+.learnNote small,
+.jobs small {
+  display: block;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.jobs,
+.revision {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.jobs label,
+.customAnswer label {
+  display: grid;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+  margin: 14px 0;
+}
+.jobs input,
+.jobs textarea,
+.jobs select,
+.customAnswer textarea,
+.revision textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #9db9af;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  font-weight: 500;
+  color: #173c35;
+}
+.jobTabs,
+.jobRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+}
+.jobRow {
+  border-bottom: 1px solid #d3e2de;
+}
+.jobs .jobRow > button:first-child {
+  flex: 1;
+  min-width: 160px;
+  text-align: left;
+}
+.jobs button[aria-pressed="true"],
+.revision .choice[aria-pressed="true"] {
+  background: #174f43;
+  color: white;
+}
+.jobs summary,
+.revision summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 0;
+}
+.jobs p,
+.revision p {
+  line-height: 1.65;
+}
+.jobs .learnNote h4 {
+  margin-bottom: 6px;
+}
+.jobs li {
+  margin: 7px 0;
+}
+.customAnswer {
+  padding: 10px 14px;
+  border: 1px solid #ceded7;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.autoRead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin: 9px 0;
+}
+.autoRead input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  accent-color: #216955;
+}
+.miraPanel .autoRead {
+  margin-left: 16px;
+}
+.revision progress {
+  width: 100%;
+  accent-color: #237565;
+}
+.revision .choice {
+  display: flex;
+  white-space: normal;
+  text-align: left;
+}
+
+.revision input {
+  display: block;
+  padding: 12px;
+  border: 1px solid #84a399;
+  border-radius: 8px;
+  width: 100%;
+  margin: 8px 0;
+}
+.jobs .learnNote > small,
+.revision .learnNote > small {
+  color: #45675d;
+}
+.jobs details li,
+.revision details {
+  overflow-wrap: anywhere;
+}
+.jobs .jobRow select {
+  width: auto;
+}
+@media (max-width: 540px) {
+  .jobRow {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .jobTabs button {
+    flex: 1;
+    white-space: normal;
+  }
+  .jobs input[type="file"] {
+    font-size: 13px;
+  }
+  .jobs label {
+    min-width: 0;
+  }
+}
+
+.discoveryControls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.discoveryControls button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  border-radius: 9px;
+  padding: 0;
+}
+.discoveryControls button[aria-expanded="true"],
+.discoveryControls button:hover {
+  background: #e3f1eb;
+  color: #12594e;
+}
+#discovery-settings {
+  padding: 10px 16px 14px;
+  background: #f1f7f4;
+  border-radius: 12px;
+  margin: 10px 0;
+}

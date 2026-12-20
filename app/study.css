@@ -1,0 +1,438 @@
+.workspace {
+  --wash: color-mix(in srgb, var(--green) 8%, var(--paper));
+  --ochre: #905913;
+  --blue: #345f8e;
+}
+.workspace .hero {
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+.workspace .hero .path {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .workspace {
+  --ochre: #f1c077;
+  --blue: #98bfe9;
+}
+.dayBrief,
+.dialRow,
+.stepDuration,
+.stepHeader,
+.profileField {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dayBrief {
+  justify-content: space-between;
+  margin: 27px 0 16px;
+}
+.dayBrief h3,
+.studyAside h3 {
+  margin: 0;
+}
+.dayBrief small,
+.stepDuration {
+  flex: none;
+}
+.studySteps {
+  padding: 0;
+  list-style: none;
+  margin: 0 0 16px;
+}
+.studySteps li {
+  position: relative;
+  --stage: var(--green);
+  padding: 2px 18px;
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+.studySteps li[data-kind="Apply"] {
+  --stage: var(--blue);
+}
+.studySteps li[data-kind="Test"] {
+  --stage: var(--ochre);
+}
+.studySteps li[data-open="true"] {
+  background: var(--paper);
+  border-color: var(--frame);
+  border-radius: 18px;
+}
+.studySteps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 37px;
+  top: 44px;
+  bottom: -44px;
+  border-left: 2px solid var(--line);
+  pointer-events: none;
+}
+.studySteps li[data-done="true"]::before {
+  border-color: var(--green);
+}
+.stepHeader {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  padding: 16px 0;
+  color: var(--ink);
+}
+.stepHeader:hover:enabled {
+  text-decoration: none;
+}
+.stepHeader:hover:enabled b {
+  color: var(--green);
+}
+.stepHeader b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.stepHeader > svg {
+  flex: none;
+  color: var(--muted);
+}
+.stepHeader[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.stepHeader[aria-expanded="true"] b {
+  font-size: 21px;
+  letter-spacing: -0.55px;
+}
+.stepHeader span small {
+  color: var(--stage);
+}
+.stepMarker {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--stage);
+  background: color-mix(in srgb, var(--stage) 11%, var(--paper));
+}
+[data-done="true"] .stepMarker {
+  color: var(--paper);
+  background: var(--green);
+}
+.stepDuration {
+  margin-left: auto;
+  gap: 5px;
+  font-weight: 600;
+}
+.stepBody {
+  padding: 0 10px 22px 54px;
+}
+.stepBody p {
+  margin: 0;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+.stepBody .primary.finishStep,
+.undoStep {
+  width: fit-content;
+  margin-top: 20px;
+  padding: 11px 18px;
+}
+.workspace .media {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  gap: 12px 22px;
+  margin: 16px 0 0;
+}
+.workspace .media > :is(a, button) {
+  text-align: left;
+  min-height: 32px;
+}
+.workspace .media > :is(a, button) svg {
+  flex: none;
+}
+.workspace .sourceLinks {
+  order: 2;
+  padding: 0;
+  border: 0;
+}
+.workspace .sourceLinks summary {
+  font-size: 14px;
+}
+.sourceLinks a.lectureResult {
+  display: flex;
+  text-align: left;
+}
+.lectureResult img {
+  border-radius: 7px;
+  object-fit: cover;
+  max-width: 33%;
+}
+.studyAside {
+  align-self: start;
+  padding: 24px;
+}
+.dialRow {
+  margin-top: 14px;
+}
+.dialRow small,
+.nextDate small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 550;
+}
+.pathDial {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+.pathDial > * {
+  grid-area: 1/1;
+}
+.pathDial svg {
+  transform: rotate(-90deg);
+  width: 100%;
+}
+.pathDial circle {
+  fill: none;
+  stroke-width: 6;
+  stroke: var(--line);
+}
+.pathDial circle + circle {
+  stroke: var(--green);
+}
+.pathDial b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.nextDate {
+  align-items: baseline;
+  gap: 22px;
+  width: 100%;
+  text-align: left;
+  padding: 16px 0 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.nextDate time {
+  flex: 0 0 48px;
+  position: relative;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.nextDate time::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: -11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--frame-active);
+}
+.nextDate span {
+  position: relative;
+}
+.nextDate:has(+ .nextDate) span::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: -23px;
+  left: -16px;
+  border-left: 2px solid var(--line);
+}
+.studyAside details {
+  padding: 10px 0;
+  border: 0;
+}
+.studyAside summary {
+  font-size: 15px;
+}
+.streakHelp svg {
+  color: var(--ochre);
+  vertical-align: -3px;
+}
+
+.answerGrid,
+.careerShelf,
+.objectives,
+.skillComparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.workspace .answerGrid .choice,
+.workspace .careerShelf .choice {
+  margin: 0;
+  height: 100%;
+  line-height: 1.45;
+}
+.answerGrid .choice,
+.revision .choice[aria-pressed] {
+  justify-content: start;
+  gap: 12px;
+}
+.letter {
+  font-size: 13px;
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.answerGrid .choice:hover .letter,
+.choice[aria-pressed="true"] .letter {
+  color: var(--paper);
+  background: var(--green);
+}
+.workspace .choice[data-rank="1"] {
+  background: var(--wash);
+  border-color: var(--green);
+  font-size: 18px;
+  padding-block: 22px;
+}
+.workspace .choice[data-rank] small {
+  font-weight: 550;
+}
+.careerShelf .choice small {
+  display: inline-block;
+  margin-top: 4px;
+}
+.resource {
+  padding-block: 26px;
+}
+.resource .line h3 {
+  margin: 0;
+}
+.objectives {
+  padding: 0 0 0 22px;
+  gap: 6px 38px;
+}
+.objectives li::marker {
+  color: var(--green);
+  font-weight: 750;
+}
+.profileField {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.profileField small {
+  flex: 0 0 30%;
+}
+.profileField small:first-letter {
+  text-transform: uppercase;
+}
+.profileField + button {
+  margin-top: 24px;
+}
+.skillComparison > * {
+  border-top: 2px solid var(--ochre);
+  padding: 4px 12px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.skillComparison > :last-child {
+  border-color: var(--green);
+}
+.skillComparison h4 {
+  margin: 8px 0;
+}
+.skillComparison ul {
+  padding-left: 18px;
+  margin: 10px 0;
+}
+.skillComparison li {
+  margin-bottom: 6px;
+}
+.evidence summary {
+  font-size: 16px;
+}
+.evidence small {
+  margin-left: 8px;
+  color: var(--ochre);
+}
+.evidence small[data-found="true"] {
+  color: var(--green);
+}
+.reviewDay time {
+  font-size: 13px;
+  flex: none;
+  color: var(--muted);
+}
+.quizTrail {
+  display: flex;
+  gap: 5px;
+  margin: 8px 0 22px;
+}
+.quizTrail i {
+  flex: 1;
+  height: 6px;
+  background: var(--line);
+  border-radius: 4px;
+}
+.quizTrail [data-step="past"] {
+  background: var(--green);
+}
+.quizTrail [data-step="now"] {
+  background: var(--ochre);
+}
+.sign progress {
+  display: block;
+  height: 5px;
+  width: 100%;
+  margin-top: 5px;
+}
+@media (max-width: 640px) {
+  .answerGrid,
+  .careerShelf,
+  .objectives,
+  .skillComparison {
+    grid-template-columns: 1fr;
+  }
+  .studySteps li {
+    padding-inline: 11px;
+  }
+  .studySteps li:not(:last-child)::before {
+    left: 30px;
+  }
+  .stepHeader {
+    gap: 9px;
+  }
+  .stepHeader[aria-expanded="true"] b {
+    font-size: 18px;
+  }
+  .stepHeader .stepDuration {
+    font-size: 12px;
+  }
+  .stepDuration svg {
+    display: none;
+  }
+  .stepBody {
+    padding-inline: 42px 3px;
+  }
+  .reviewDay {
+    flex-wrap: wrap;
+  }
+  .studyAside {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stepBody:not([hidden]) {
+    animation: revealStep 0.2s ease-out;
+  }
+  .pathDial circle + circle {
+    transition: stroke-dashoffset 0.4s ease;
+  }
+  .stepHeader > svg {
+    transition: transform 0.18s;
+  }
+  @keyframes revealStep {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}

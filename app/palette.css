@@ -1,0 +1,203 @@
+/* Forest, lake and sunset. Use the same accents for the same actions across screens. */
+:root {
+  --lake: #275899;
+  --sky: #e2efff;
+  --coral: #a33c2b;
+  --peach: #ffe7dc;
+  --amber: #85510a;
+  --honey: #ffefbe;
+  --pine: #14604c;
+  --mint: #d7f1e5;
+  --dusk: #123f39;
+}
+:root[data-theme="dark"] {
+  --lake: #a4cdff;
+  --sky: #203854;
+  --coral: #ffb19d;
+  --peach: #4c302e;
+  --amber: #ffda86;
+  --honey: #47391f;
+  --pine: #9ce6c5;
+  --mint: #1d4138;
+  --dusk: #143932;
+}
+
+/* Let the scenery carry the strongest colour. */
+html .landing .landscape,
+html .dashboard .nextLesson,
+html .workspace .studio .mentor {
+  background-color: var(--sky);
+  background-blend-mode: normal;
+  outline-color: color-mix(in srgb, var(--lake) 28%, transparent);
+}
+html .landing .landscape::before {
+  background: #ffc380;
+}
+[data-theme="dark"] .landing .landscape::before {
+  background: #e5ad75;
+}
+.dashboard .lessonIntro > b {
+  color: var(--lake);
+}
+.dashboard .lessonIntro :is(p, span) {
+  color: var(--ink);
+}
+.intro .tourJump,
+.landing .tabs button[data-preview="true"] {
+  color: var(--lake);
+  border-color: currentColor;
+}
+html .landing .sample li:nth-child(2)::before {
+  background: var(--peach);
+  color: var(--coral);
+}
+html .landing .sample li:nth-child(3)::before {
+  background: var(--honey);
+  color: var(--amber);
+}
+.landing .featureTour {
+  background: var(--dusk);
+  border-color: var(--dusk);
+  box-shadow:
+    inset 0 0 0 5px var(--dusk),
+    inset 0 0 0 6px #b9e8cf50;
+}
+.featureTour .ftCopy p,
+.featureTour .ftPicker span,
+.featureTour .ftControls small {
+  color: #d7ede5;
+}
+.ftRail button:where(:not(:hover, [aria-current], [data-done="true"]))::before {
+  background-color: #597e72;
+}
+html .landing .example.calendar {
+  background: var(--honey);
+}
+html .landing .example.shelf {
+  background: var(--sky);
+}
+html .landing .example.exchange p:nth-of-type(2) {
+  background: var(--peach);
+  color: var(--coral);
+}
+
+/* Match the two entry points on the landing page and the student home. */
+.routes button,
+.homeCareers .journey {
+  --accent: var(--lake);
+  --tint: var(--sky);
+}
+.routes button + button,
+.homeCareers .journey + .journey {
+  --accent: var(--coral);
+  --tint: var(--peach);
+}
+html .landing .routes button,
+html .workspace .homeCareers .choice.journey {
+  background-color: color-mix(in srgb, var(--tint) 68%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--paper));
+  box-shadow: none;
+}
+html .landing .routes button:hover,
+html .workspace .homeCareers .choice.journey:hover {
+  background-color: var(--tint);
+  border-color: var(--accent);
+}
+.landing .routes button svg,
+.landing .routes button:hover strong,
+.dashboard .journey > svg {
+  color: var(--accent);
+}
+html .dashboard .journey .glyph {
+  background-color: var(--accent);
+  color: var(--paper);
+}
+html .dashboard .streakLink,
+html .dashboard .streakLink .glyph {
+  background: var(--peach);
+  color: var(--coral);
+}
+html .dashboard .goalNext,
+html .dashboard .goalNext .glyph,
+html .dashboard .shortcuts button:nth-child(2) .glyph {
+  background: var(--honey);
+  color: var(--amber);
+}
+.dashboard .goalNext small {
+  color: var(--amber);
+}
+html .dashboard .shortcuts button:nth-child(3) .glyph {
+  background: var(--sky);
+  color: var(--lake);
+}
+html .dashboard .shortcuts button:nth-child(4) .glyph {
+  background: var(--peach);
+  color: var(--coral);
+}
+
+/* Study activities, resource links and feedback */
+.workspace .studySteps li {
+  --stage: var(--pine);
+  --stage-bg: var(--mint);
+}
+.workspace
+  .studySteps
+  li:is([data-kind="Apply"], [data-kind="Extend"], [data-done="true"]) {
+  --stage: var(--lake);
+  --stage-bg: var(--sky);
+}
+.workspace
+  .studySteps
+  li:is([data-kind="Test"], [data-kind="Review"]):not([data-done="true"]) {
+  --stage: var(--coral);
+  --stage-bg: var(--peach);
+}
+.workspace .studySteps li[data-kind="Explain"]:not([data-done="true"]) {
+  --stage: var(--amber);
+  --stage-bg: var(--honey);
+}
+.studySteps [data-done="false"] .stepMarker {
+  color: var(--stage);
+  background: var(--stage-bg);
+}
+.studySteps li[data-open="true"] {
+  background: color-mix(in srgb, var(--stage-bg) 38%, var(--paper));
+  border-color: color-mix(in srgb, var(--stage) 38%, var(--paper));
+}
+.workspace .media > button,
+.workspace .media > a:first-of-type[href*="youtube.com"] {
+  color: var(--coral);
+}
+.workspace .media > a:not([href*="youtube.com"]),
+.objectives li::marker,
+.studyAside .nextDate time,
+.workspace .answerGrid .letter {
+  color: var(--lake);
+}
+.workspace .answerGrid .letter {
+  background: var(--sky);
+  border-color: transparent;
+}
+.workspace .answerGrid .choice:hover .letter {
+  background: var(--lake);
+  color: var(--paper);
+}
+.studyAside .nextDate time::after,
+.quizTrail [data-step="now"] {
+  background: var(--coral);
+}
+.studyAside .streakHelp svg,
+.skillComparison > :first-child li::marker {
+  color: var(--coral);
+}
+.skillComparison > :first-child {
+  border-color: var(--coral);
+  background: color-mix(in srgb, var(--peach) 50%, var(--paper));
+}
+.skillComparison > :last-child {
+  background: color-mix(in srgb, var(--mint) 50%, var(--paper));
+}
+.workspace .awards [data-earned="true"] .glyph {
+  background: var(--honey);
+  color: var(--amber);
+}

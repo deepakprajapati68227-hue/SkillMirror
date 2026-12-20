@@ -1,0 +1,29 @@
+{
+  "name": "skillmirror",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "test": "tsc app/transcript.ts app/plan.ts app/catalog.ts --outDir .checks --target es2022 --module commonjs --skipLibCheck && node checks/planner.cjs && node checks/providers.mjs && node checks/backup.mjs && node checks/screens.cjs && node checks/camera.cjs && node checks/audio.mjs && node checks/transcript.cjs && node checks/rig.mjs && node checks/miraVoice.cjs && node checks/learning.mjs && node checks/jobs.cjs",
+    "start": "node --env-file-if-exists=.env.local backend/local.mjs",
+    "migrate": "node --env-file-if-exists=.env.local backend/local.mjs --migrate",
+    "setup": "node backend/setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}

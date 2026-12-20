@@ -1,0 +1,736 @@
+.intro .tourJump {
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.featureTour {
+  --gold: #ffdf86;
+  --mint: #a6e5cb;
+  background: #103c34;
+  color: #fffdf6;
+  scroll-margin-top: 4vh;
+  padding: 18px clamp(24px, 4vw, 54px) 24px;
+  border-radius: 28px;
+  margin: 12px 0 var(--space);
+}
+.ftHead,
+.ftHead b,
+.ftPicker,
+.ftPicker label,
+.ftControls,
+.ftRail,
+.ftBar,
+.ftChat,
+.ftReply,
+.ftHint,
+.ftRank,
+.ftFilmLabel,
+.ftBadge,
+.ftLine,
+.ftStage,
+.ftOption,
+.ftPin,
+.ftWave,
+.ftPhoto > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ftHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  min-height: 56px;
+}
+.ftHead b {
+  letter-spacing: -0.02em;
+}
+.ftHead b svg {
+  color: var(--gold);
+}
+.ftPicker {
+  font-size: 14px;
+  gap: 18px;
+}
+.ftPicker span,
+.ftControls small {
+  color: #c3dfd3;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ftPicker label {
+  position: relative;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 750;
+}
+.ftPicker label:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.ftPicker select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  color: #123c35;
+}
+.ftBody {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  align-items: center;
+  gap: 6%;
+  padding: 22px 0 30px;
+  min-height: 400px;
+}
+.ftCopy h2 {
+  font-weight: 800;
+  color: white;
+}
+.landing .ftCopy h2 {
+  font-size: clamp(34px, 4.25vw, 56px);
+  letter-spacing: -0.056em;
+  line-height: 1.06;
+}
+.ftCopy h2 span {
+  display: inline-block;
+  margin-right: 0.21em;
+}
+.ftCopy p {
+  font-size: clamp(16px, 1.45vw, 18px);
+  color: #d4e9df;
+  line-height: 1.6;
+  margin: 20px 0 0;
+  max-width: 39ch;
+}
+.ftWindow {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  background: #f9faf6;
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 14px 32px #06231e3d;
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  height: 350px;
+  font-size: 15px;
+}
+.ftBar {
+  padding: 0 5%;
+  font-weight: 800;
+  font-size: 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.02em;
+}
+.ftBar small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.ftSample {
+  padding: 12px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.ftSample strong,
+.ftInterview strong {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.ftChat,
+.ftRank,
+.ftReply,
+.ftHint,
+.ftBadge,
+.ftLine,
+.ftOption,
+.ftStage {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 750;
+}
+.ftChat svg,
+.ftReply svg,
+.ftPin svg {
+  flex: none;
+}
+.ftChat {
+  color: var(--green);
+}
+.ftReply {
+  background: #135b49;
+  color: white;
+  border-radius: 15px 15px 2px 15px;
+  padding: 10px 14px;
+  align-self: flex-end;
+  max-width: 94%;
+}
+.ftBubble {
+  background: #ddefe1;
+  padding: 14px;
+  border-radius: 2px 15px 15px 15px;
+  max-width: 90%;
+}
+.ftRank {
+  margin-top: 8px;
+}
+.ftRank b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: #ddefdf;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  font-size: 13px;
+}
+.ftRank:first-of-type b {
+  background: var(--gold);
+}
+.ftWave {
+  height: 26px;
+  gap: 3px;
+}
+.ftWave i {
+  width: 3px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.ftMap {
+  position: relative;
+  background: #deefdf url(./hills.svg) center bottom / cover no-repeat;
+}
+.ftMap > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+.ftPin {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: white;
+  color: #164d41;
+  box-shadow: 0 3px 9px #123a3324;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ftPin:nth-of-type(1) {
+  top: 73%;
+  left: 12%;
+}
+.ftPin:nth-of-type(2) {
+  top: 42%;
+  right: 12%;
+}
+.ftPin:nth-of-type(3) {
+  top: 13%;
+  left: 19%;
+  background: var(--gold);
+}
+.ftPhoto {
+  position: relative;
+  overflow: hidden;
+  background: #c3dfd3;
+}
+.ftPhoto canvas,
+.ftPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ftPhoto > div {
+  position: absolute;
+  inset: auto 5% 6%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0b302bec;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ftFilmLabel small {
+  display: block;
+  color: var(--mint);
+}
+.ftFilmLabel svg:last-child {
+  margin-left: auto;
+}
+.ftFilmLabel:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 4%;
+  width: 92%;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+}
+.ftHint {
+  color: var(--green);
+}
+.ftOption,
+.ftLine {
+  justify-content: space-between;
+}
+.ftOption {
+  background: white;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ftRight {
+  background: #d9efdc;
+  color: #0e5a45;
+  border-color: #479079;
+}
+.ftGraph {
+  display: flex;
+  gap: 5%;
+  height: 134px;
+  align-items: flex-end;
+  justify-content: space-around;
+  border-bottom: 1px solid var(--line);
+}
+.ftGraph div {
+  width: 9%;
+  text-align: center;
+  font-size: 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  color: var(--muted);
+}
+.ftGraph i {
+  background: #217860;
+  border-radius: 7px 7px 0 0;
+  transform-origin: bottom;
+}
+.ftGraph div:nth-child(6) i {
+  background: #e6ab41;
+}
+.ftBadge {
+  color: #725013;
+  margin-top: 9px;
+}
+.ftLine {
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0 10px;
+}
+.ftLine b {
+  color: var(--green);
+  font-size: 13px;
+}
+.ftLine:nth-of-type(5) b {
+  color: var(--muted);
+}
+.ftScan {
+  position: relative;
+  padding: 13px;
+  font-size: 14px;
+  border-radius: 8px;
+  background: #e3efe6;
+}
+.ftPaper {
+  background: #fff;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ftStrike {
+  color: var(--muted);
+  width: fit-content;
+  margin: 4px 0 9px;
+  position: relative;
+}
+.ftStrike:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: 100%;
+  height: 2px;
+  background: #b74b34;
+  transform-origin: left;
+}
+.ftStage {
+  padding: 8px 0;
+  color: var(--green);
+}
+.ftInterview {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-width: 0;
+}
+.ftInterview > div:last-child {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8%;
+}
+.ftInterview .ftReply {
+  align-self: start;
+}
+.ftInterview .ftPhoto > div {
+  width: fit-content;
+  max-width: 96%;
+  padding: 5px 10px;
+  gap: 6px;
+}
+.ftInterview .ftWave {
+  gap: 2px;
+  color: var(--mint);
+}
+.ftControls {
+  gap: 2px;
+  border-top: 1px solid #ffffff38;
+  padding-top: 16px;
+}
+.ftControls button {
+  color: white;
+  min-width: 44px;
+  justify-content: center;
+}
+.landing .ftControls button:hover svg {
+  transform: none;
+}
+.ftControls .ftToggle {
+  background: var(--gold);
+  color: #123a32;
+  border-radius: 50%;
+}
+.ftControls button:focus-visible {
+  outline-color: white;
+}
+.ftRail {
+  flex: 1;
+  gap: 5px;
+  margin: 0 18px;
+}
+.ftRail button {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.ftRail button:before,
+.ftRail button i {
+  position: absolute;
+  height: 5px;
+  width: 100%;
+  background: #54796e;
+  border-radius: 4px;
+}
+.ftRail button:before {
+  content: "";
+}
+.ftRail button:hover:before,
+.ftRail button[data-done="true"]:before {
+  background: var(--mint);
+}
+.ftRail button[aria-current]:before {
+  background: #90a89c;
+}
+.featureTour[data-manual="true"] button[aria-current]:before,
+.ftRail button i {
+  background: var(--gold);
+}
+.ftRail button i {
+  transform-origin: left;
+  animation: tourFill 6s linear both;
+}
+.featureTour[data-playing="false"] *,
+.featureTour[data-playing="false"] *:after {
+  animation-play-state: paused !important;
+}
+.featureTour[data-manual="true"] .ftBody *,
+.featureTour[data-manual="true"] .ftBody *:after {
+  animation: none !important;
+}
+@keyframes tourFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ftCopy h2 span,
+  .ftCopy p,
+  .ftCue {
+    animation: tourUp 0.48s var(--ease) var(--cue, 0s) both;
+  }
+  .ftCopy p {
+    --cue: 0.32s;
+  }
+  .ftWindow {
+    animation: tourIn 0.55s var(--ease) both;
+  }
+  .ftRank {
+    animation: tourRank 0.45s var(--ease) var(--cue) both;
+  }
+  .ftWave i {
+    animation: tourSound 0.7s ease-in-out alternate infinite;
+  }
+  .ftDraw {
+    stroke-dasharray: 1060;
+    animation: tourRoute 3.85s ease-in-out both;
+  }
+  .ftFilmLabel:after,
+  .ftStrike:after {
+    animation: tourFill 4.8s linear 0.35s both;
+  }
+  .ftStrike:after {
+    animation-duration: 0.45s;
+    animation-delay: 0.83s;
+  }
+  .ftPhoto img {
+    animation: tourPhoto 6s ease-out both;
+  }
+  .ftRight {
+    animation: tourAnswer 0.45s 1.5s both;
+  }
+  .ftGraph i {
+    animation: tourGrow 0.65s var(--ease) var(--cue) both;
+  }
+  .ftScan:after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: #1b9068;
+    box-shadow: 0 0 12px #1c9267;
+    animation: tourScan 1.1s 0.32s both;
+  }
+}
+@keyframes tourIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateX(5%) rotateY(-9deg);
+  }
+}
+@keyframes tourUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes tourRank {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@keyframes tourGrow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes tourSound {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes tourRoute {
+  from {
+    stroke-dashoffset: 1060;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tourPhoto {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes tourAnswer {
+  from {
+    background: white;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+}
+@keyframes tourScan {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  25%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@media (max-width: 790px) {
+  .featureTour {
+    border-radius: 20px;
+    padding: 12px 20px 16px;
+  }
+  .ftBody {
+    grid-template-columns: 100%;
+    gap: 12px;
+    min-height: 0;
+    padding: 12px 0 20px;
+  }
+  .ftCopy {
+    min-height: 162px;
+  }
+  .landing .ftCopy h2 {
+    font-size: clamp(31px, 6vw, 40px);
+  }
+  .ftCopy p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 12px;
+    max-width: 55ch;
+  }
+  .ftControls {
+    padding-top: 10px;
+  }
+  .ftWindow {
+    height: 326px;
+    grid-template-rows: 42px 1fr;
+  }
+  .ftSample {
+    gap: 7px;
+    padding: 10px 6%;
+  }
+  .ftRail {
+    margin: 0 8px;
+    gap: 3px;
+  }
+  .ftSample strong,
+  .ftInterview strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .featureTour {
+    padding: 10px 14px 12px;
+  }
+  .ftHead b {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .ftHead {
+    min-height: 44px;
+  }
+  .ftPicker {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .ftPicker label {
+    gap: 3px;
+  }
+  .ftPicker span {
+    display: none;
+  }
+  .ftCopy {
+    min-height: 182px;
+  }
+  .ftCopy p {
+    font-size: 14px;
+  }
+  .ftControls {
+    display: grid;
+    grid-template-columns: 1fr 48px 48px 48px 1fr;
+    grid-template-rows: 32px 44px;
+    padding-top: 4px;
+  }
+  .ftControls button:first-child {
+    grid-column: 2;
+  }
+  .ftRail {
+    grid-column: 1/-1;
+    grid-row: 1;
+    margin: 0;
+  }
+  .landing .ftRail button {
+    min-height: 32px;
+  }
+  .ftControls small {
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .ftWindow {
+    font-size: 14px;
+  }
+  .ftSample {
+    padding: 9px 12px;
+  }
+  .ftChat,
+  .ftReply,
+  .ftLine,
+  .ftOption,
+  .ftRank,
+  .ftHint,
+  .ftPin,
+  .ftFilmLabel,
+  .ftBar {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .ftInterview .ftPhoto > div {
+    padding: 4px 6px;
+  }
+  .ftInterview .ftWave i {
+    width: 2px;
+  }
+  .ftInterview > div:last-child {
+    padding: 10px;
+  }
+  .ftInterview strong,
+  .ftSample strong {
+    font-size: 15px;
+  }
+  .ftPaper {
+    padding: 12px;
+  }
+  .ftPhoto > div {
+    padding: 10px;
+  }
+  .ftBar small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .ftHead b svg {
+    display: none;
+  }
+  .ftCopy {
+    min-height: 192px;
+  }
+  .landing .ftCopy h2 {
+    font-size: 27px;
+  }
+  .ftControls small {
+    font-size: 11px;
+  }
+  .ftPicker label {
+    font-size: 11px;
+  }
+}

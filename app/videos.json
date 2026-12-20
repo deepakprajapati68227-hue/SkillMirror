@@ -1,0 +1,260 @@
+[
+  [
+    "Functions",
+    "JP7ITIXGpHk",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/python/weeks/0/"
+  ],
+  [
+    "Conditionals",
+    "_b6NgY_pMdw",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/python/weeks/1/"
+  ],
+  [
+    "Loops",
+    "-7xg8pGcP6w",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/python/weeks/2/"
+  ],
+  [
+    "Querying",
+    "vHYeChEf2lA",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/0/"
+  ],
+  [
+    "Relating",
+    "_2t18Hy9Z0Y",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/1/"
+  ],
+  [
+    "Designing",
+    "QzRW6bfv3Fo",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/2/"
+  ],
+  [
+    "Writing",
+    "BD08USRd2M8",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/3/"
+  ],
+  [
+    "Viewing",
+    "jZwGVuA8PMI",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/4/"
+  ],
+  [
+    "Optimizing",
+    "qa5-mKVSQHQ",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/5/"
+  ],
+  [
+    "Scaling",
+    "jXbXGkgT2Xg",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/sql/weeks/6/"
+  ],
+  [
+    "HTML and CSS",
+    "zFZrkCIc2Oc",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/0/"
+  ],
+  [
+    "Django",
+    "w8q0C-C1js4",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/3/"
+  ],
+  [
+    "SQL, Models, and Migrations",
+    "YzP164YANAU",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/4/"
+  ],
+  [
+    "JavaScript",
+    "x5trGVMKTdY",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/5/"
+  ],
+  [
+    "User Interfaces",
+    "jrBhi8wbzPw",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/6/"
+  ],
+  [
+    "Testing, CI/CD",
+    "WbRDkJ4lPdY",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/7/"
+  ],
+  [
+    "Scalability and Security",
+    "6PWTxRGh_dk",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/web/weeks/8/"
+  ],
+  [
+    "Uncertainty",
+    "D8RRq3TbtHU",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/ai/weeks/2/"
+  ],
+  [
+    "Learning",
+    "-g0iJjnO2_w",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/ai/weeks/4/"
+  ],
+  [
+    "Neural Networks",
+    "J1QD9hLDEDY",
+    "Harvard CS50",
+    "https://cs50.harvard.edu/ai/weeks/5/"
+  ],
+  [
+    "Reading tables",
+    "5_QXMwezPJE",
+    "Data School",
+    "https://www.dataschool.io/easier-data-analysis-with-pandas/"
+  ],
+  [
+    "Handling missing values",
+    "fCMrO_VzeL8",
+    "Data School",
+    "https://www.dataschool.io/easier-data-analysis-with-pandas/"
+  ],
+  [
+    "Exploring a series",
+    "QTVTq8SPzxM",
+    "Data School",
+    "https://www.dataschool.io/easier-data-analysis-with-pandas/"
+  ],
+  [
+    "Dates and times",
+    "yCgJGsg0Xa4",
+    "Data School",
+    "https://www.dataschool.io/easier-data-analysis-with-pandas/"
+  ],
+  [
+    "Grouping data",
+    "qy0fDqoMJx8",
+    "Data School",
+    "https://www.dataschool.io/easier-data-analysis-with-pandas/"
+  ],
+  [
+    "Training a model",
+    "RlQuVL6-qe8",
+    "Data School",
+    "https://www.dataschool.io/machine-learning-with-scikit-learn/"
+  ],
+  [
+    "Evaluating a classifier",
+    "85dtiMz9tSo",
+    "Data School",
+    "https://www.dataschool.io/machine-learning-with-scikit-learn/"
+  ],
+  [
+    "Cross-validation",
+    "6dbrR-WymjI",
+    "Data School",
+    "https://www.dataschool.io/machine-learning-with-scikit-learn/"
+  ],
+  [
+    "Data analysis and regression in Python",
+    "3ZWuPVWq7p4",
+    "Data School",
+    "https://www.dataschool.io/machine-learning-with-scikit-learn/"
+  ],
+  [
+    "React fundamentals and hooks",
+    "4UZrsTqkcW4",
+    "freeCodeCamp.org",
+    "https://react.dev/learn"
+  ],
+  [
+    "FastAPI for beginners",
+    "tLKKmouUams",
+    "freeCodeCamp.org",
+    "https://fastapi.tiangolo.com/tutorial/first-steps/"
+  ],
+  [
+    "Build a Streamlit dashboard",
+    "p2pXpcXPoGk",
+    "Streamlit",
+    "https://docs.streamlit.io/get-started/tutorials/create-an-app"
+  ],
+  [
+    "Python lists, sets and tuples",
+    "gOMW_n2-2Mw",
+    "Bro Code",
+    "https://docs.python.org/3/tutorial/datastructures.html"
+  ],
+  [
+    "SQL window functions",
+    "o666k19mZwE",
+    "Data with Baraa",
+    "https://www.postgresql.org/docs/current/tutorial-window.html"
+  ],
+  [
+    "Fetch data with JavaScript",
+    "37vxWr0WgQk",
+    "Bro Code",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+  ],
+  [
+    "Web accessibility",
+    "e2nkq3h1P68",
+    "freeCodeCamp.org",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+  ],
+  [
+    "Measuring web performance",
+    "NwgGDGyPbp0",
+    "LinkedIn Learning",
+    "https://web.dev/learn/performance/"
+  ],
+  [
+    "Plotting data with Matplotlib",
+    "7Lc2AxiM17o",
+    "Tech With Tim",
+    "https://matplotlib.org/stable/users/explain/quick_start.html"
+  ],
+  [
+    "Scikit-learn pipelines",
+    "xIqX1dqcNbY",
+    "Greg Hogg",
+    "https://scikit-learn.org/stable/modules/compose.html"
+  ],
+  [
+    "Writing Playwright tests",
+    "ePy0Xl-JpRg",
+    "SDET- QA",
+    "https://playwright.dev/docs/writing-tests"
+  ],
+  [
+    "Next.js dashboards",
+    "cBg6xA5C60s",
+    "Lama Dev",
+    "https://nextjs.org/learn/dashboard-app"
+  ],
+  [
+    "PostgreSQL transactions",
+    "DvJq4L41ru0",
+    "Software Nuggets",
+    "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+  ],
+  [
+    "React state with useState",
+    "V9i3cGD-mts",
+    "Cosden Solutions",
+    "https://react.dev/reference/react/useState"
+  ]
+]

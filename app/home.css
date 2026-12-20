@@ -1,0 +1,398 @@
+.motto {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.welcome h1 {
+  text-wrap: balance;
+  max-width: none;
+}
+.dashboard {
+  overflow-wrap: anywhere;
+  padding-top: 30px;
+}
+.dashboard h1 {
+  font-size: clamp(31px, 3.3vw, 44px);
+  margin: 4px 0 0;
+  max-width: none;
+}
+.dashboard h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.dashboard small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.dashboard button {
+  min-height: 44px;
+}
+.hello,
+.homeLine,
+.agendaNote,
+.goalStats,
+.homeActions,
+.goalNext,
+.shortcuts button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hello,
+.homeLine,
+.agendaNote {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hello {
+  margin-bottom: 22px;
+}
+.streakLink {
+  border-radius: 24px;
+  background: #fff1d5;
+  color: #673e0d;
+  padding: 10px 15px;
+}
+.homeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(315px, 1fr);
+  gap: 20px;
+}
+.homePanel,
+.nextLesson {
+  border-radius: 22px;
+  min-width: 0;
+}
+.homePanel {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 22px 26px;
+}
+.nextLesson {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #d9ebda;
+  padding: clamp(24px, 3vw, 36px);
+}
+.nextLesson:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(./hills.svg) right bottom/auto 80% no-repeat;
+  mask-image: linear-gradient(to right, transparent 47%, #000 83%);
+}
+.lessonIntro {
+  width: 74%;
+}
+.lessonIntro > b {
+  color: var(--green);
+  font-size: 15px;
+}
+.lessonIntro p {
+  margin: 24px 0 4px;
+  color: #35584c;
+  font-size: 14px;
+}
+.lessonIntro h2 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.16;
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
+.lessonIntro > span {
+  color: #35584c;
+  font-size: 14px;
+}
+.homeActions {
+  flex-wrap: wrap;
+  margin-top: 22px;
+  gap: 10px;
+}
+.homeActions button {
+  width: auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+.homeActions button:not(.primary) {
+  background: #ffffffda;
+}
+.homeLine button,
+.agendaNote button {
+  font-size: 14px;
+  gap: 6px;
+}
+.homeGoal,
+.agenda,
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.goalStats {
+  margin: 16px 0 22px;
+  gap: 20px;
+}
+.goalStats b {
+  font-size: 18px;
+}
+.goalStats p {
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+.goalRing {
+  width: 92px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) var(--amount), #e0eee4 0);
+  display: grid;
+  place-items: center;
+}
+.goalRing strong {
+  display: grid;
+  place-items: center;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  font-size: 20px;
+  letter-spacing: -0.05em;
+}
+.goalNext {
+  background: #f5f7ef;
+  border-radius: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 15px;
+}
+.goalNext svg,
+.shortcuts svg {
+  flex: none;
+}
+.goalNext span,
+.shortcuts span,
+.agendaNote > div {
+  min-width: 0;
+  flex: 1;
+}
+.agendaDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0;
+}
+.agendaDays button {
+  width: 100%;
+  border-radius: 14px;
+  background: #f3f6f1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border: 1px solid transparent;
+}
+.agendaDays button[data-rest="true"] {
+  background: transparent;
+  border: 1px dashed #c2d1c9;
+  color: var(--muted);
+}
+.agendaDays button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.agendaDays span {
+  font-size: 12px;
+}
+.agendaDays b {
+  font-size: 20px;
+}
+.agendaDays i {
+  width: 6px;
+  height: 6px;
+  margin: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.agendaDays button[data-rest="true"] i {
+  visibility: hidden;
+}
+.agendaDays button:hover {
+  border-color: var(--green);
+  text-decoration: none;
+}
+.agendaNote {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.agendaNote small {
+  margin-bottom: 4px;
+}
+.shortcuts h2 {
+  margin: 6px 0 8px;
+}
+.shortcuts button {
+  padding: 12px 0;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+}
+.shortcuts button + button {
+  border-top: 1px solid var(--line);
+}
+.shortcuts button > svg:first-child,
+.shortcuts img {
+  background: #edf5ed;
+  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  color: var(--green);
+}
+.shortcuts button > svg:first-child {
+  padding: 10px;
+}
+.shortcuts button:nth-of-type(2) > svg:first-child {
+  background: #f9edcf;
+  color: #835214;
+}
+.shortcuts button > svg:last-child {
+  width: 17px;
+  color: var(--muted);
+}
+.homeCareers {
+  margin-top: 30px;
+}
+.homeCareers > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 14px;
+}
+.homeCareers button.choice {
+  margin: 0;
+}
+@media (max-width: 940px) {
+  .homeGrid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(278px, 1fr);
+    gap: 14px;
+  }
+  .homePanel {
+    padding: 18px;
+  }
+  .lessonIntro {
+    width: 100%;
+  }
+  .nextLesson:after {
+    opacity: 0.35;
+  }
+  .agendaDays {
+    gap: 4px;
+  }
+  .motto {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .dashboard {
+    padding-top: 16px;
+  }
+  .homeGrid,
+  .homeCareers > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .agenda {
+    grid-row: 2;
+  }
+  .hello,
+  .homeLine {
+    gap: 6px;
+  }
+  .hello {
+    margin-bottom: 16px;
+  }
+  .homeGrid h2 {
+    font-size: 20px;
+  }
+  .lessonIntro h2 {
+    font-size: 27px;
+  }
+  .lessonIntro p {
+    margin-top: 16px;
+  }
+  .nextLesson {
+    padding: 22px 18px 98px;
+  }
+  .nextLesson:after {
+    mask-image: none;
+    background-size: auto 100px;
+    opacity: 1;
+  }
+  .homeActions {
+    margin-top: 14px;
+  }
+  .homeActions button {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .agendaDays span {
+    font-size: 11px;
+  }
+  .agendaDays button {
+    padding: 9px 0;
+  }
+  .agendaDays b {
+    font-size: 17px;
+  }
+  .homePanel {
+    padding: 16px;
+  }
+  .goalStats {
+    margin: 12px 0;
+  }
+  .goalRing {
+    width: 76px;
+  }
+  .agendaNote {
+    gap: 8px;
+  }
+  .dashboard small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agendaNote,
+  .homeGoal .goalNext {
+    animation: arrive 0.3s ease-out;
+  }
+  .agendaDays button,
+  .shortcuts button svg,
+  .goalNext {
+    transition:
+      transform 0.22s ease,
+      background-color 0.22s ease,
+      color 0.22s ease;
+  }
+  .agendaDays button[aria-pressed="true"],
+  .goalNext:hover {
+    transform: translateY(-3px);
+  }
+  .shortcuts button:hover svg:last-child {
+    transform: translateX(3px);
+  }
+}
+.hello + .homeCareers {
+  margin: 0 0 22px;
+}
+.dashboard .agendaDays button {
+  min-width: 0;
+}

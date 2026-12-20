@@ -1,0 +1,335 @@
+/* Anchor the tour to the real navigation underneath its modal spotlight. */
+body:has(.miraTour[open]) .drawer[open] {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 120;
+  animation: none;
+}
+dialog.walkthrough.miraTour[open] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+  animation: none;
+  box-shadow: none;
+}
+.miraTour::backdrop {
+  background: transparent;
+}
+.tourSpot {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px var(--green),
+    0 0 0 200vmax #071e28a8;
+}
+.floatingMira {
+  position: absolute;
+  width: 102px;
+  height: 102px;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  pointer-events: none;
+  background: var(--sky);
+  border-radius: 50%;
+  transform: translate(var(--mx), var(--my));
+}
+.floatingMira canvas {
+  width: 100%;
+  height: 100%;
+}
+.floatingMira:has(canvas) {
+  background: none;
+}
+.floatingMira:has(canvas) > svg,
+.floatingMira p {
+  display: none;
+}
+.speechCloud {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 6px 28px 28px;
+  width: min(342px, 94vw);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px 21px 18px;
+  box-shadow: 0 12px 48px #041e2b42;
+}
+.speechCloud h2 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+.careerShelf .choice small:last-child {
+  color: var(--green);
+  font-weight: 700;
+}
+.speechCloud .line button {
+  min-height: 38px;
+}
+.speechCloud .line:first-child {
+  font-size: 14px;
+}
+.miraTour[data-leaving="true"] .floatingMira {
+  transform: translate(var(--mx), var(--my)) scale(0.14);
+  opacity: 0;
+}
+.miraTour[data-leaving="true"] .speechCloud {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tourSpot {
+    transition:
+      left 0.36s,
+      top 0.36s,
+      width 0.36s,
+      height 0.36s;
+  }
+  .floatingMira {
+    transition:
+      transform 0.53s cubic-bezier(0.22, 0.74, 0.2, 1),
+      opacity 0.5s;
+  }
+  .speechCloud {
+    transition:
+      top 0.38s,
+      left 0.38s,
+      opacity 0.22s;
+  }
+  .floatingMira canvas {
+    animation: guideHover 3s ease-in-out infinite;
+  }
+  @keyframes guideHover {
+    50% {
+      transform: translateY(-6px) rotate(-3deg);
+    }
+  }
+}
+@media (max-width: 729px) {
+  .speechCloud {
+    border-radius: 24px 6px 24px 24px;
+  }
+  .speechCloud p {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+}
+@media (max-height: 510px) {
+  .speechCloud {
+    font-size: 14px;
+    padding: 10px 14px;
+    width: min(320px, 60vw);
+  }
+}
+.matchList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.matchList .choice {
+  margin: 0;
+}
+.matchList small,
+.modeGrid small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.explorer .exploreSky {
+  background: var(--sky) url(./hills.svg) right bottom/auto 92% no-repeat;
+  border-radius: 24px;
+  padding: 34px;
+  margin-bottom: 14px;
+}
+.exploreSky h1 {
+  max-width: 100%;
+  margin: 0;
+}
+.exploreSky p {
+  max-width: 44%;
+  margin: 12px 0 0;
+}
+.explorer .actions {
+  margin-top: 18px;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.filters button {
+  padding: 8px 11px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--paper);
+}
+.explorer .careerShelf .choice {
+  gap: 12px;
+}
+.careerShelf button > span:nth-child(2) {
+  flex: 1;
+}
+.careerShelf .glyph,
+.modeGrid svg {
+  color: var(--lake);
+  background: var(--sky);
+  border-radius: 11px;
+  flex: none;
+}
+.careerShelf button:nth-child(4n + 2) .glyph,
+.modeGrid button:nth-child(3n + 2) svg {
+  color: var(--coral);
+  background: var(--peach);
+}
+.careerShelf button:nth-child(4n + 3) .glyph,
+.modeGrid button:nth-child(4) svg {
+  color: var(--amber);
+  background: var(--honey);
+}
+.careerShelf:empty::after {
+  content: "No saved match. Enter a job title above to build a new roadmap.";
+}
+.workspace .resource {
+  scroll-margin: 20px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.resource summary {
+  padding: 19px 0;
+  line-height: 1.45;
+}
+.resource summary span {
+  margin: 0 14px 0 6px;
+  color: var(--lake);
+  font-size: 14px;
+}
+.resource[open] {
+  padding-bottom: 24px;
+}
+.resource[open] summary {
+  color: var(--green);
+}
+.resource .line {
+  margin: 0;
+}
+.resource .objectives {
+  margin: 14px 0;
+}
+.workspace .media .videoPick {
+  gap: 13px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.videoPick img {
+  border-radius: 9px;
+  max-width: 35%;
+  object-fit: cover;
+}
+.videoPick b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.videoPick small {
+  display: block;
+  margin-top: 4px;
+}
+.sourceLinks[open] > a {
+  overflow-wrap: anywhere;
+}
+.flightInfo .browseStop {
+  color: var(--lake);
+  margin-bottom: 12px;
+}
+.practiceSettings {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(142px, 0.6fr);
+  gap: 16px;
+}
+.practiceSettings label {
+  min-width: 0;
+  margin: 12px 0;
+}
+.practiceSettings select {
+  margin-top: 6px;
+  text-overflow: ellipsis;
+}
+.practiceRound {
+  padding: 22px 0;
+  margin: 10px 0 20px;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.practiceRound h2 {
+  font-size: 22px;
+  margin: 12px 0;
+  white-space: pre-line;
+}
+.practiceRound > .primary {
+  margin: 16px 0;
+}
+.modeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.modeGrid button.choice {
+  justify-content: start;
+  gap: 14px;
+  margin: 0;
+}
+.modeGrid svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+}
+.practiceRound .choice:disabled {
+  opacity: 1;
+}
+.practiceRound .choice[aria-pressed="true"][data-correct="false"] {
+  color: var(--coral);
+  background: var(--peach);
+}
+.practiceRound .choice[data-correct="true"] {
+  color: var(--pine);
+  background: var(--mint);
+  border-color: var(--pine);
+}
+.practiceRound .choice[data-correct="true"]::after {
+  content: "Correct";
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .explorer .exploreSky {
+    padding: 22px 22px 116px;
+    background-size: auto 116px;
+  }
+  .exploreSky p {
+    max-width: none;
+  }
+  .practiceSettings,
+  .modeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .practiceSettings label {
+    margin: 3px 0;
+  }
+}

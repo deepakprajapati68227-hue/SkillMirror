@@ -1,0 +1,307 @@
+.lab,
+.flight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  border: 1px solid var(--frame);
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  margin: 22px 0;
+}
+.runway {
+  display: grid;
+  align-content: center;
+  background: #153f40;
+  color: #c6ede0;
+  gap: 20px;
+  padding: 24px 0;
+}
+.runway svg {
+  width: 100%;
+  font: 600 16px var(--font);
+  display: block;
+}
+.readout,
+.speedSwitch,
+.idPicks,
+.flightInfo .homeLine > div {
+  display: flex;
+  align-items: center;
+}
+.readout {
+  margin: 0 7%;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.readout b {
+  color: #ffdf86;
+  font-size: clamp(19px, 2vw, 28px);
+}
+.labDesk,
+.flightInfo {
+  padding: clamp(18px, 3vw, 34px);
+}
+.labDesk h3 {
+  font-size: clamp(21px, 2.3vw, 29px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.speedSwitch {
+  padding: 4px;
+  border-radius: 13px;
+  background: #edf4ef;
+  margin: 15px 0;
+  gap: 4px;
+}
+.speedSwitch button {
+  justify-content: center;
+  flex: 1;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.speedSwitch [aria-pressed="true"] {
+  color: white;
+  background: #15624f;
+}
+.labDesk input[type="range"],
+.flightInfo input[type="range"] {
+  accent-color: #14624e;
+  display: block;
+  width: 100%;
+  height: 36px;
+  border: none;
+  padding: 0;
+  margin: 2px 0 10px;
+  cursor: pointer;
+  background: none;
+}
+.labResult,
+.gameFeedback,
+.sessionWin {
+  position: relative;
+}
+.labResult {
+  font-size: 14px;
+  color: #205b4c;
+  min-height: 42px;
+  font-weight: 700;
+}
+.landing .gameAction {
+  background: #115b48;
+  color: white;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.idPicks {
+  gap: clamp(4px, 0.5vw, 10px);
+  margin: 16px 0;
+}
+.idPicks button {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #145e4e;
+  color: white;
+  font-size: clamp(17px, 2vw, 26px);
+}
+.idPicks button:disabled {
+  opacity: 1;
+}
+.idPicks button[aria-pressed="true"] {
+  text-decoration: line-through;
+  background: #ffdf92;
+  color: #634206;
+  transform: rotate(-6deg);
+}
+.gameFeedback {
+  min-height: 60px;
+  color: var(--green);
+  font-weight: 700;
+}
+.gameFeedback p {
+  margin: 0;
+  font-weight: 500;
+}
+.popBurst {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+}
+.flight {
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+}
+.sky {
+  background: #b8e6ee;
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+}
+.flight[data-night="true"] .sky {
+  background: #193750;
+}
+.sky > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.airship {
+  position: absolute;
+  width: clamp(48px, 13%, 90px);
+  top: 13%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 5px 5px #183d4626);
+}
+.skySwitch,
+.flightInfo .homeLine button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.skySwitch {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #fff9e6;
+  color: #12463e;
+}
+.flightInfo {
+  align-self: center;
+  padding-block: 16px;
+}
+.flightInfo .homeLine small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.flightInfo .homeLine button:hover {
+  background: #e5f3eb;
+}
+.flightInfo h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.flightInfo p {
+  margin: 6px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .airship {
+    transition: left 0.55s cubic-bezier(0.19, 0.67, 0.2, 1);
+  }
+  .airship svg {
+    animation: glideLamp 4.2s ease-in-out alternate infinite;
+  }
+  .sky {
+    transition: background-color 0.48s;
+  }
+  .sky > svg path,
+  .sky > svg circle {
+    transition: fill 0.48s;
+  }
+  .idPicks button,
+  .speedSwitch button {
+    transition:
+      background 0.2s,
+      transform 0.25s;
+  }
+  .idPicks button:enabled:hover {
+    transform: translateY(-4px);
+  }
+  .popBurst i {
+    position: absolute;
+    width: 6px;
+    height: 10px;
+    border-radius: 2px;
+    background: #d68b29;
+    animation: scatterBits 0.82s ease-out both;
+  }
+  .popBurst i:nth-child(3n) {
+    background: #237959;
+  }
+  .popBurst i:nth-child(3n + 1) {
+    background: #e37457;
+  }
+  @keyframes scatterBits {
+    from {
+      transform: rotate(var(--angle)) translateY(0) scale(0.3);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      transform: rotate(var(--angle)) translateY(var(--reach)) rotate(200deg);
+      opacity: 0;
+    }
+  }
+  @keyframes glideLamp {
+    from {
+      transform: translateY(-4px) rotate(-3deg);
+    }
+    to {
+      transform: translateY(9px) rotate(3deg);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .lab,
+  .flight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sky {
+    min-height: 175px;
+  }
+  .runway {
+    padding: 12px 0 16px;
+    gap: 10px;
+  }
+  .runway svg {
+    font-size: 18px;
+  }
+  .featureTour + .fork {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+@media (max-width: 430px) {
+  .landing .records {
+    padding: 12px;
+  }
+  .landing .repeatGame {
+    padding: 16px;
+  }
+  .speedSwitch button {
+    font-size: 13px;
+  }
+  .labDesk {
+    padding: 17px;
+  }
+  .flightInfo {
+    padding: 12px 18px;
+  }
+}
+.smEmoji {
+  display: inline-block;
+  margin-inline-start: .3em;
+  font: normal .9em/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
+  vertical-align: .03em;
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .smWave {
+    transform-origin: 70% 85%;
+    animation: smHello 950ms ease-in-out;
+  }
+  @keyframes smHello {
+    20%, 60% { transform: rotate(17deg); }
+    40%, 80% { transform: rotate(-8deg); }
+  }
+}

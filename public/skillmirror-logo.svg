@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 334 64" width="334" height="64" role="img" aria-label="SkillMirror"><title>SkillMirror</title><path fill="#105B48" d="M4 52V14Q4 9 9 12L30 27V44L16 34V55Q16 58 13 57L7 55Q4 54 4 52Z"/>
+<path fill="#23836B" d="M60 52V14Q60 9 55 12L34 27V44L48 34V55Q48 58 51 57L57 55Q60 54 60 52Z"/>
+<circle fill="#EBA738" cx="32" cy="12" r="6.5"/><g fill="none" stroke="#123F35" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M103 19C98 10 79 11 79 22C79 34 104 27 104 41C104 53 82 54 77 43"/>
+<path d="M114 13V50M132 25L115 39M122 34L134 50M144 25V50M156 13V50M168 13V50"/>
+<path d="M182 50V14L198 40L214 14V50M228 25V50"/>
+<path d="M240 25V50M240 36Q242 24 253 25M262 25V50M262 36Q264 24 275 25"/>
+<ellipse cx="291" cy="37.5" rx="11.5" ry="13"/>
+<path d="M313 25V50M313 36Q315 24 326 25"/></g>
+<g fill="#123F35"><circle cx="144" cy="14" r="3.7"/><circle cx="228" cy="14" r="3.7"/></g></svg>
