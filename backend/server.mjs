@@ -11,14 +11,23 @@ import { z } from "zod";
 import { provider, coach, providers } from "./providers.mjs";
 const env = process.env;
 const port = Number(env.PORT || 3000);
-const origin = env.APP_ORIGIN || "http://localhost:" + port;
+const serverless = env.VERCEL === "1";
+const deployedHost =
+  env.VERCEL_ENV === "preview"
+    ? env.VERCEL_URL
+    : env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
+const origin =
+  env.APP_ORIGIN?.replace(/\/$/, "") ||
+  (serverless && deployedHost ? "https://" + deployedHost : "http://localhost:" + port);
 const local = ["http://localhost:" + port, "http://127.0.0.1:" + port].includes(
   origin,
 );
 const password = env.DEMO_PASSWORD;
 if (
   !local &&
-  (!origin.startsWith("https://") || !password || password.length < 20)
+  (!origin.startsWith("https://") ||
+    (!serverless && (!password || password.length < 20)) ||
+    (password && password.length < 20))
 )
   throw Error("Configure HTTPS APP_ORIGIN and a private DEMO_PASSWORD.");
 const hash = (s) => createHash("sha256").update(s).digest();
@@ -47,7 +56,8 @@ app.use((req, res, next) => {
 const base = env.NEXT_PUBLIC_BASE_PATH || "";
 const api = express.Router();
 app.use(base + "/api", api);
-app.use(base || "/", express.static("out", { dotfiles: "deny" }));
+if (!serverless)
+  app.use(base || "/", express.static("out", { dotfiles: "deny" }));
 audioRoutes(api, origin);
 api.use(
   (req, res, next) => {
@@ -300,4 +310,6 @@ api.use(
 app.use((err, req, res, next) =>
   res.sendStatus([400, 413].includes(err.status) ? err.status : 503),
 );
-app.listen(Number(env.PORT || 3000), local ? "127.0.0.1" : "0.0.0.0");
+export default app;
+if (!serverless)
+  app.listen(Number(env.PORT || 3000), local ? "127.0.0.1" : "0.0.0.0");

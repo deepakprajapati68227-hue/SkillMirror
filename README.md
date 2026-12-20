@@ -109,6 +109,22 @@ npm test
 
 ## Deployment
 
+### Vercel
+
+Use the Next.js framework preset. The included Vercel configuration builds the frontend and deploys the Express API as a Next.js API function. Use the .next output directory, not out.
+
+Add runtime settings in Vercel's project environment variables, then redeploy. The local .env.local file is excluded from Git and is not uploaded.
+
+- Set APP_ORIGIN to https://skillmirror-zeta.vercel.app for this deployment.
+- Configure GROQ_API_KEY and GROQ_MODEL and/or GEMINI_API_KEY and GEMINI_MODEL for AI features.
+- Set DATABASE_URL for Neon accounts and progress, and YOUTUBE_API_KEY for video lookup.
+- MISTRAL_API_KEY and MISTRAL_MODEL optionally enable the backup provider.
+- Leave DEMO_PASSWORD unset for a public student portal. Setting it enables an additional Basic authentication gate.
+
+After deploying, /api/features should return JSON. Availability flags indicate configuration, so also try a real Mira question. Neon account tables must exist before registration can work.
+
+### Persistent Node.js hosting
+
 Deploy on a host that runs a persistent **Node.js** server:
 
 1. Install dependencies with `npm ci`
