@@ -189,11 +189,12 @@ const input = z.discriminatedUnion("task", [
   z.object({
     task: z.literal("interview"),
     role,
-    question: text,
-    answer: text,
-    followUp: text,
-    reply: text,
-  }),
+    question: text.optional(),
+    answer: text.optional(),
+    followUp: text.optional(),
+    reply: text.optional(),
+    transcript: z.array(z.object({ question: text, answer: text })).length(10).optional(),
+  }).refine(v => !!v.transcript || !!(v.question && v.answer && v.followUp && v.reply)),
 ]);
 api.post(
   "/coach",

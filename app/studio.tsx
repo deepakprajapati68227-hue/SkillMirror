@@ -125,6 +125,8 @@ const interview = [
   ],
 ];
 type Scores = Record<string, boolean[]>;
+const interviewLength = 10;
+type Turn = { question: string; answer: string };
 export function Studio({
   mode,
   role,
@@ -157,10 +159,12 @@ export function Studio({
     [style, selectStyle] = useState(job ? "Job-specific" : "Technical");
   const [input, type] = useState(""),
     [result, grade] = useState(""),
-    [round, next] = useState(0),
+    [turns, setTurns] = useState<Turn[]>([]),
     [error, warn] = useState(""),
-    [mic, listen] = useState(false),
-    [first, save] = useState("");
+    [mic, listen] = useState(false);
+  const round = turns.length;
+  const finalQuestion = round === interviewLength - 1;
+  const first = turns[0]?.answer || "";
   const rec = useRef<any>(null);
   useEffect(() => {
     return () => {
@@ -200,14 +204,16 @@ export function Studio({
                 "test",
                 "result",
               ]
-            : last && !gap
+            : !job && last && !gap
               ? [
                   "How would you count unique applicants by department and explain why the totals might overlap?",
                   "group|department",
                   "distinct|unique",
                   "overlap|duplicate",
                 ]
-              : (course?.interviews || interview[r])[gap ? 0 : 1],
+              : job
+                ? job.interview
+                : (course?.interviews || interview[r])[gap ? 0 : 1],
     terms = prompt.slice(1);
   const missing = (text: string) =>
     terms.filter(
@@ -220,16 +226,6 @@ export function Studio({
         ),
     );
   const follow = missing(first)[0]?.split("|")[0];
-  const baseQuestion =
-    mode === 4
-      ? trial[0]
-      : round && custom
-        ? custom
-        : round
-          ? follow
-            ? "How would you check " + follow + " in this example?"
-            : "Give a concrete example and describe one trade-off."
-          : prompt[0];
   const opening =
     prompt[0] +
     (level === "Starter"
@@ -237,7 +233,61 @@ export function Studio({
       : level === "Advanced"
         ? " Defend your approach against an alternative and identify one failure case."
         : "");
-  const question = mode === 5 && !round ? opening : baseQuestion;
+  const topics = job
+    ? [...job.required, ...job.preferred]
+    : catalog[role]?.map((m) => m[0]) || [role];
+  const topic = (index: number) =>
+    topics[index % topics.length] || practiceRole;
+  const remaining =
+    style === "Behavioural"
+      ? [
+          "Tell me about a mistake you owned. How did you put it right?",
+          "When did feedback change how you worked? What did you do differently?",
+          "Describe a disagreement with a teammate. How did you reach a decision?",
+          "Tell me about a deadline you were at risk of missing. Who did you inform?",
+          "How have you helped a colleague learn something difficult?",
+          "Describe a time you had to act with incomplete information.",
+          "When have you pushed back on a request to protect quality?",
+          "Which habit from your last team would you bring to this role, and why?",
+        ]
+      : style === "Project"
+        ? [
+            "Who was the project for, and how did you confirm what they needed?",
+            "Which part did you personally deliver? Walk me through one decision.",
+            "What alternative did you rule out, and why?",
+            "What went wrong during the project? How did you find the cause?",
+            "How did you check the quality of your work before delivery?",
+            "What would you cut if the deadline moved forward by a week?",
+            "How did you measure the result for the people using it?",
+            "What would you do differently if you started the project today?",
+          ]
+        : [
+            `Walk me through a practical example involving ${topic(0)}.`,
+            `What common mistake would you look for when working on ${topic(1)}?`,
+            `Which tools would you use for ${topic(2)}, and why?`,
+            `How would you check the quality of a deliverable involving ${topic(3)}?`,
+            `A colleague disagrees with your approach to ${topic(4)}. How would you compare the options?`,
+            `How would you explain ${topic(5)} to someone new to the field?`,
+            `You have limited time for ${topic(6)}. What would you prioritise and why?`,
+            `What work sample would you show for this ${practiceRole} role, and how would you demonstrate its impact?`,
+          ];
+  const question =
+    mode === 4
+      ? trial[0]
+      : round === 0
+        ? opening
+        : round === 1
+          ? custom ||
+            (follow
+              ? "How would you check " + follow + " in this example?"
+              : "Give a concrete example and describe one trade-off.")
+          : remaining[round - 2];
+  const transcript = [...turns, { question, answer: input }];
+  function advance() {
+    setTurns(transcript);
+    type("");
+    warn("");
+  }
   const mira = usePrompt(mode === 4 && !result ? question : "", "skills");
   const talk = !!mira.playing;
   function abortMic() {
@@ -325,9 +375,7 @@ export function Studio({
       const { message } = await res.json();
       if (!message || message.length > 900) throw Error();
       ask(message);
-      save(input);
-      next(1);
-      type("");
+      advance();
     } catch {
       warn(
         "AI follow-up unavailable. Choose Next question for local practice.",
@@ -349,11 +397,8 @@ export function Studio({
         s,
       );
       grade((ok ? "Correct. " : "Expected " + trial[1] + ". ") + trial[2]);
-    } else if (!round) {
-      save(input);
-      next(1);
-      type("");
-    } else grade("Feedback");
+    } else if (!finalQuestion) advance();
+    else grade("Feedback");
   }
   return (
     <div className={mode === 5 ? "studio mockRoom" : "studio"}>
@@ -392,7 +437,10 @@ export function Studio({
             " · " +
             (mode === 4
               ? "Skill check"
-              : "Original interview practice · " + (round + 1) + " / 2")}
+              : "Interview practice · " +
+                (round + 1) +
+                " / " +
+                interviewLength)}
         </small>
         {mode === 5 && !round && !result && (
           <div className="levels">
@@ -438,7 +486,7 @@ export function Studio({
               className="roundBar"
               aria-label="Interview question"
               value={round + 1}
-              max={2}
+              max={interviewLength}
             />
           </>
         )}
@@ -464,9 +512,9 @@ export function Studio({
               </p>
             ) : (
               <p>
-                {last
+                {!job && !round && style === "Technical" && last
                   ? "Based on your distinct-count practice. "
-                  : gap
+                  : !job && !round && style === "Technical" && gap
                     ? "Based on a recent missed check. "
                     : ""}
                 Explain your reasoning. Feedback checks topic mentions only.
@@ -540,7 +588,7 @@ export function Studio({
             >
               {mode === 4
                 ? "Check answer"
-                : round
+                : finalQuestion
                   ? "Review answers"
                   : "Next question"}
             </button>
@@ -609,47 +657,50 @@ export function Studio({
           </>
         ) : (
           <>
-            <p>{opening}</p>
-            {prepare && (
-              <button
-                type="button"
-                onClick={() =>
-                  prepare(
-                    (
-                      "Help improve my interview answer. Question: " +
-                      opening +
-                      " Answer: " +
-                      first +
-                      " Follow-up: " +
-                      question +
-                      " Response: " +
-                      input
-                    ).slice(0, 2500),
-                  )
-                }
-              >
-                Draft a review with Mira
-              </button>
-            )}
-            <blockquote>{first}</blockquote>
-            <p>{question}</p>
-            <blockquote>{input}</blockquote>
+            {transcript.map(({ question: q, answer }, i) => (
+              <details key={i}>
+                <summary>
+                  {i + 1}. {q}
+                </summary>
+                <blockquote>{answer}</blockquote>
+                {prepare && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      prepare(
+                        (
+                          "Help improve my interview answer. Question: " +
+                          q +
+                          " Answer: " +
+                          answer
+                        ).slice(0, 2500),
+                      )
+                    }
+                  >
+                    Draft a review with Mira
+                  </button>
+                )}
+              </details>
+            ))}
             <Feedback
               body={{
                 task: "interview",
-                role,
-                question: job
-                  ? (job.title + " · " + opening).slice(0, 2400)
-                  : opening,
-                answer: first,
-                followUp: question,
-                reply: input,
+                role: job
+                  ? ("Job " + job.title.replace(/[^\p{L}\p{N} ]/gu, " ")).slice(
+                      0,
+                      70,
+                    )
+                  : role,
+                transcript,
               }}
             />
             <div className="skillComparison">
               {[true, false].map((review) => {
                 const group = terms.filter(
-                  (t) => missing(first + " " + input).includes(t) === review,
+                  (t) =>
+                    missing(transcript.map((t) => t.answer).join(" ")).includes(
+                      t,
+                    ) === review,
                 );
                 return (
                   <section key={String(review)}>
@@ -668,8 +719,8 @@ export function Studio({
               })}
             </div>
             <p>
-              These are keyword matches. Check whether you explained each
-              concept with an example.
+              These are keyword matches for the opening topic. Check whether you
+              explained each concept with an example.
             </p>
             {job ? (
               <p>Revisit the role’s requirements · {job.required.join(", ")}</p>
@@ -688,10 +739,10 @@ export function Studio({
             <button
               onClick={() => {
                 ask("");
-                next(0);
+                setTurns([]);
                 type("");
                 grade("");
-                save("");
+                warn("");
               }}
             >
               Retry interview
