@@ -49,6 +49,35 @@ try {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
+  const vacancy = {
+    title: "English to Korean Linguist & Copy Editor", company: "Welo Global",
+    location: "Unknown", deadline: "Unknown", formal: [], preferred: [],
+    required: ["Korean translation", "Copy editing"], assessment: [],
+    eligibility: "Unknown", interview: ["How would you translate this?", "tone", "style", "accuracy"],
+  };
+  const target = { task: "target", context: JSON.stringify({
+    job: vacancy, student: { studying: "Data Science", completedLessons: ["SQL Queries"] },
+  }) };
+  const draft = {
+    modules: Array.from({length:12}, (_,i)=>["Translation "+i,"Read","Translate","Edit","Proofread"]),
+    checks: Array(2).fill(["Question","answer","reason"]),
+    interviews: Array(2).fill(vacancy.interview),
+  };
+  let relevant = true;
+  const sent = [];
+  global.fetch = async (url, opts) => {
+    sent.push(opts.body);
+    const text = JSON.stringify(opts.body.includes("Review this plan") ? {relevant} : draft);
+    return Response.json(url.includes("googleapis") ?
+      {candidates:[{content:{parts:[{text}]}}]} : {choices:[{message:{content:text}}]});
+  };
+  assert.equal((await send(target)).status,200);
+  assert.ok(sent.every(body => body.includes("Korean") && !/Data Science|SQL Queries|Python basics/i.test(body)));
+  draft.modules[0][0]="Python Basics";
+  assert.equal((await send(target)).status,503);
+  draft.modules[0][0]="Marketing";
+  relevant = false;
+  assert.equal((await send(target)).status,503);
   const questions = Array.from({ length: 10 }, (_, i) => ({
     question: "Question " + i,
     answer: i % 4,

@@ -175,25 +175,22 @@ export function Jobs({
   async function generate() {
     wait(true);
     warn("");
+    preview(undefined);
     try {
       const { hours, days, months } = record.p;
       const course = await learn("target", {
-        role: fit.title,
-        company: fit.company,
         job: fit,
-        student,
+        student: { level },
         deadline: current.due || fit.deadline,
         today: day(),
         hours,
         daysPerWeek: days.length,
         months,
-        priority:
-          "Address skill gaps first and prepare for this posting. Include a realistic project and job-specific interview questions.",
       });
       preview(course);
     } catch {
       warn(
-        "Unable to prepare a validated roadmap. Your current plan is unchanged.",
+        "We couldn't verify a roadmap for this opening. Please retry. Your saved plans are unchanged.",
       );
     } finally {
       wait(false);
@@ -225,7 +222,7 @@ export function Jobs({
       ...state,
       courses: { ...state.courses, [name]: proposal },
       store: {
-        active: merge ? active : name,
+        active: name,
         plans: {
           ...plans,
           [name]: { p: { ...record.p, start: day(), role: name }, log: {} },
@@ -466,19 +463,19 @@ export function Jobs({
             <button onClick={() => interview(current)}>
               Practise interview
             </button>
-            {current.plan ? (
+            {current.plan && (
               <button onClick={() => openPlan(current.plan)}>
                 Open preparation plan
               </button>
-            ) : (
-              <button className="primary" disabled={busy} onClick={generate}>
-                {busy ? "Preparing…" : "Preview a roadmap"}
-              </button>
             )}
+            <button className="primary" disabled={busy} onClick={generate}>
+              {busy ? "Preparing…" : current.plan ? "Regenerate preparation plan" : "Preview a roadmap"}
+            </button>
           </div>
           {proposal && (
             <section>
-              <h3>Review your proposed roadmap</h3>
+              <h3>Proposed roadmap for {fit.title}</h3>
+              {current.plan && <p>Confirming links this opening to the new plan. Your previous plan and progress stay saved.</p>}
               {current.due && (
                 <p>
                   Your target date is {current.due}.{" "}
@@ -505,9 +502,8 @@ export function Jobs({
                 ))}
               </ol>
               <p>
-                Both choices save the job and keep your completed work. A
-                separate plan becomes active. Updating adds a job preparation
-                track to {active} and keeps it active
+                Both choices open the job roadmap and preserve your work.
+                Linking also adds a shortcut from {active}
                 {info.focus?.[active]
                   ? " in place of the previous linked track, which remains saved"
                   : ""}
@@ -518,7 +514,7 @@ export function Jobs({
                   Confirm separate roadmap
                 </button>
                 <button onClick={() => confirmPlan(true)}>
-                  Confirm update to current roadmap
+                  Confirm and link to current roadmap
                 </button>
                 <button onClick={() => preview(undefined)}>
                   Keep existing roadmap

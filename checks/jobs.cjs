@@ -90,15 +90,25 @@ async function run() {
     assert.equal(installed, 0);
     assert.equal(saved, undefined);
     await action("Preview a roadmap");
-    action(merge ? "Confirm update" : "Confirm separate");
+    action(merge ? "Confirm and link" : "Confirm separate");
     assert.equal(installed, 1);
     assert.equal(JSON.stringify(saved.store.plans["Data Science"]), snapshot);
     assert.equal(Object.keys(saved.store.plans).length, 2);
-    assert.equal(saved.store.active === "Data Science", merge);
+    assert.equal(saved.store.active, saved.learning.jobs[0].plan);
+    assert.notEqual(saved.store.active, "Data Science");
     assert.equal(
       saved.learning.focus?.["Data Science"],
       merge ? "job1" : undefined,
     );
+    Object.assign(state, saved);
+    const prior = state.store.active;
+    mocks["./catalog"].catalog[prior] = [];
+    action("Developer");
+    await action("Regenerate preparation plan");
+    action("Confirm separate");
+    assert.notEqual(saved.store.active, prior);
+    assert.equal(saved.store.active, saved.learning.jobs[0].plan);
+    assert.deepEqual(saved.store.plans[prior], state.store.plans[prior]);
   }
   console.log(
     "Job preview, cancellation, separate plan and linked update preserve existing work",

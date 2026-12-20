@@ -167,6 +167,8 @@ const types = {
   target: curriculum,
 };
 export const prompts = {
+  target: `Design a preparation plan exclusively for job.title and its required and preferred skills. Prioritise mandatory skills with limited evidence. Use level and time only for pacing. Do not introduce unrelated subjects, tools or programming. Teach specific duties through realistic work samples. End with an assignment matching this vacancy.
+Return JSON with keys modules, checks, interviews. Use only arrays of plain strings under 200 characters, never nested keyword lists or objects. modules is exactly 12 ordered arrays of 5 strings [unique topic title, guided task, independent task, realistic application, verification task]. Use short concrete tasks. checks is exactly 2 arrays [job-specific question, one-word answer, explanation]. interviews is exactly 2 arrays [job-specific scenario question, keyword, keyword, keyword]. Single word keywords. No links or resources field.`,
   exercise:
     'Write one concrete, solvable student exercise at the supplied difficulty for the selected topic and mode. Give a specific scenario or input. For troubleshooting include an actual error in a code snippet, process or design. Keep all examples educational and safe. Return {"question":"prompt with necessary data","checks":["success criterion","success criterion"],"example":"one worked solution"}. Each string must be under 300 characters.',
   critique:
@@ -275,6 +277,33 @@ async function reviewQuiz(context, draft, options, generator) {
   }
   return null;
 }
+function vacancyContext(context) {
+  const input = JSON.parse(context);
+  const { title, required, preferred, formal, assessment } = fit.parse(input.job);
+  return {
+    job: { title, required, preferred, formal },
+    priorities: assessment
+      .filter(a => a.status !== "Evidence" && required.includes(a.skill))
+      .map(a => a.skill),
+    level: input.student?.level,
+    hours: input.hours, daysPerWeek: input.daysPerWeek, months: input.months,
+    today: input.today, deadline: input.deadline,
+  };
+}
+
+async function checkVacancy(context, draft, selected) {
+  const posting = JSON.stringify(context.job);
+  const content = JSON.stringify([draft.modules, draft.checks, draft.interviews]);
+  for (const term of ["python", "sql", "javascript", "django", "pandas", "html", "css"]) {
+    const pattern = new RegExp("\\b" + term + "\\b", "i");
+    if (pattern.test(content) && !pattern.test(posting)) return false;
+  }
+  const raw = await coach("target", { job: context.job, draft }, null,
+    'Review this plan against the vacancy. Return JSON {"relevant":true} only if all 12 modules, tasks, checks and interviews support this occupation, cover core requirements and respect any language pair and translation direction. Reject unrelated coursework, generic filler and missing essential skills. Otherwise return {"relevant":false}.',
+    selected);
+  return JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi, "")).relevant === true;
+}
+
 export function learningRoutes(api) {
   api.post(
     "/learn",
@@ -308,6 +337,11 @@ export function learningRoutes(api) {
         .safeParse(req.body);
       if (!parsed.success) return res.sendStatus(400);
       const { task, context, url, file } = parsed.data;
+      let vacancy;
+      if (task === "target") {
+        try { vacancy = vacancyContext(context); }
+        catch { return res.sendStatus(400); }
+      }
       if (task === "quiz") {
         const local = labelQuiz(context);
         if (local) return res.json(types.quiz.parse(local));
@@ -337,8 +371,8 @@ export function learningRoutes(api) {
       for (let n = 0; n < options.length; n++)
         try {
           const raw = await coach(
-            task === "target" ? "curriculum" : task,
-            { context, description },
+            task,
+            vacancy || { context, description },
             file,
             prompts[task],
             options[n],
@@ -346,6 +380,11 @@ export function learningRoutes(api) {
           const data = types[task].parse(
             JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi, "")),
           );
+          if (vacancy) {
+            delete data.resources;
+            if (!(await checkVacancy(vacancy, data, options[n])))
+              throw Error("Unrelated job plan");
+          }
           if (task === "quiz") {
             const checked = await reviewQuiz(
               context,
