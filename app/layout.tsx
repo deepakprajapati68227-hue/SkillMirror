@@ -29,9 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           (() => {
             let theme;
             try { theme = localStorage.getItem("skillmirror.theme"); } catch {}
-            document.documentElement.dataset.theme =
-              theme === "dark" || theme === "light" ? theme :
-              matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
           })();
         ` }} />
       </head>

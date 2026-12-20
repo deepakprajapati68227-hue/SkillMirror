@@ -195,25 +195,12 @@ const pictures = [
 
 function ThemeSwitch() {
   const [dark, setDark] = useState(false);
-  const manual = useRef(false);
   function apply(next: boolean) {
     document.documentElement.dataset.theme = next ? "dark" : "light";
     setDark(next);
   }
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
-    try {
-      const saved = localStorage.getItem("skillmirror.theme");
-      manual.current = saved === "light" || saved === "dark";
-    } catch {
-      /* Storage may be disabled. */
-    }
-    const system = window.matchMedia("(prefers-color-scheme: dark)");
-    function followSystem() {
-      if (!manual.current) apply(system.matches);
-    }
-    system.addEventListener("change", followSystem);
-    return () => system.removeEventListener("change", followSystem);
   }, []);
   const label = dark ? "Switch to light mode" : "Switch to dark mode";
   return (
@@ -223,7 +210,6 @@ function ThemeSwitch() {
       title={label}
       aria-label={label}
       onClick={() => {
-        manual.current = true;
         apply(!dark);
         try {
           localStorage.setItem("skillmirror.theme", dark ? "light" : "dark");

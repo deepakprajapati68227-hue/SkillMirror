@@ -6,6 +6,13 @@ SkillMirror is an AI-powered career guidance and learning studio that helps stud
 
 ---
 
+## Presentation and demo video
+
+Both files are included in this repository’s [Demo folder](./Demo/).
+
+- [PowerPoint presentation (PPTX)](./Demo/SkillMirror-Debuggers-Pitch.pptx)
+- [Demo video with narration and subtitles (MP4)](./Demo/SkillMirror-Smooth.mp4)
+
 ## The Problem
 
 Students often know the degree they are studying, or even the internship they want, yet still get stuck between **tutorial playlists** and **real job descriptions**:
