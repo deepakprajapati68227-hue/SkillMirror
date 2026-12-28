@@ -4,7 +4,7 @@
   "scripts": {
     "build": "next build --webpack",
     "dev": "next dev",
-    "test": "tsc app/transcript.ts app/plan.ts app/catalog.ts --outDir .checks --target es2022 --module commonjs --skipLibCheck && node checks/planner.cjs && node checks/providers.mjs && node checks/backup.mjs && node checks/screens.cjs && node checks/camera.cjs && node checks/audio.mjs && node checks/transcript.cjs && node checks/rig.mjs && node checks/miraVoice.cjs && node checks/learning.mjs && node checks/jobs.cjs",
+    "test": "tsc app/transcript.ts app/plan.ts app/catalog.ts --outDir .checks --target es2022 --module commonjs --skipLibCheck && node checks/planner.cjs && node checks/providers.mjs && node checks/backup.mjs && node checks/screens.cjs && node checks/camera.cjs && node checks/audio.mjs && node checks/transcript.cjs && node checks/rig.mjs && node checks/miraVoice.cjs && node checks/learning.mjs && node checks/jobs.cjs && node checks/explore.mjs",
     "start": "node --env-file-if-exists=.env.local backend/local.mjs",
     "migrate": "node --env-file-if-exists=.env.local backend/local.mjs --migrate",
     "setup": "node backend/setup.mjs"
@@ -17,6 +17,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "prettier": "^3.10.3",

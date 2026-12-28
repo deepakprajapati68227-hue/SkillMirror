@@ -282,6 +282,13 @@ export function Road({ plan, modules, log, go }: Props) {
                   style={{ "--x": points[i] + "%" } as React.CSSProperties}
                 >
                   <span className="pin">
+                    {!list && i === current && (
+                      <Footprints
+                        className="atlasTraveler"
+                        size={27}
+                        aria-hidden
+                      />
+                    )}
                     {s.finished ? (
                       <Check />
                     ) : i === stops.length - 1 ? (

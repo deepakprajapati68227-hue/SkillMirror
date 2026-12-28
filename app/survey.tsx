@@ -8,206 +8,13 @@ import dynamic from "next/dynamic";
 import { ArrowRight, Volume2, Settings2 } from "lucide-react";
 
 const Guide = dynamic(() => import("./Guide"), { ssr: false });
-const paths: Record<string, number[]> = {
-  "Motion Graphics Designer": [2, 1, 4],
-  "Video Editor": [2, 4, 3],
-  "Data Science": [0, 1, 5],
-  "Data Analysis": [0, 4, 3],
-  "Frontend Engineering": [2, 1, 3],
-  "Backend Engineering": [1, 0, 5],
-  "Robotics Engineer": [5, 1, 0],
-  "UX Designer": [2, 3, 0],
-  "Product Manager": [4, 3, 1],
-  "Digital Marketing Specialist": [4, 2, 0],
-  "Financial Analyst": [0, 4, 1],
-  "Learning Designer": [3, 2, 4],
-  "Mechanical Design Engineer": [5, 2, 1],
-  "Biomedical Engineer": [5, 3, 0],
-  "Cloud Engineer": [1, 5, 4],
-  "Business Analyst": [4, 0, 3],
-  "Electronics Engineer": [5, 0, 1],
-  "Research Scientist": [0, 5, 3],
-  "Community Manager": [3, 4, 2],
-  "Game Developer": [2, 1, 5],
-};
-function related(p: Record<string, string>) {
-  const subject = p.degree + " " + p.branch;
-  if (/electronics|electrical|\bece\b/i.test(subject))
-    return ["Electronics Engineer", "Robotics Engineer"];
-  if (/mechanical|mechatronic/i.test(subject))
-    return ["Mechanical Design Engineer", "Robotics Engineer"];
-  if (/commerce|b\.?com|finance|business|bba/i.test(subject))
-    return ["Financial Analyst", "Business Analyst"];
-  if (/biology|biotech|medical/i.test(subject))
-    return ["Biomedical Engineer", "Research Scientist"];
-  if (/design|arts|psychology/i.test(subject))
-    return ["UX Designer", "Learning Designer"];
-  if (/computer|software|cse|informatics/i.test(subject))
-    return ["Frontend Engineering", "Backend Engineering", "Data Science"];
-  return [];
-}
-export function suggestions(p: Record<string, string>) {
-  return [...new Set([...related(p), ...Object.keys(paths)])];
-}
-const names = [
-  "patterns and evidence",
-  "building systems",
-  "visual design",
-  "helping people",
-  "planning and strategy",
-  "physical devices",
-];
-const questions = [
-  [
-    "What would you most enjoy doing on a free afternoon?",
-    "Solve a puzzle",
-    "Build a small app",
-    "Sketch a poster",
-    "Teach a friend",
-    "Plan an event",
-    "Fix a gadget",
-  ],
-  [
-    "What makes a class satisfying?",
-    "Finding a pattern",
-    "Getting code to work",
-    "Making a model look right",
-    "A lively discussion",
-    "Making a decision",
-    "A hands-on lab",
-  ],
-  [
-    "Which campus club would you try?",
-    "Research",
-    "Coding",
-    "Design",
-    "Mentoring",
-    "Entrepreneurship",
-    "Robotics",
-  ],
-  [
-    "What would you like to show at a college exhibition?",
-    "A discovery",
-    "A working tool",
-    "An interactive story",
-    "A workshop",
-    "A business idea",
-    "A prototype",
-  ],
-  [
-    "Which part of a team project comes naturally?",
-    "Checking facts",
-    "Automating steps",
-    "Drawing the flow",
-    "Listening to users",
-    "Setting priorities",
-    "Testing equipment",
-  ],
-  [
-    "A campus bus keeps arriving late. Where do you start?",
-    "Compare travel times",
-    "Build a tracker",
-    "Redraw the route map",
-    "Ask passengers",
-    "Review the timetable",
-    "Inspect the vehicle",
-  ],
-  [
-    "What kind of mistake do you spot first?",
-    "A misleading average",
-    "A broken rule",
-    "Confusing navigation",
-    "An overlooked user",
-    "An unrealistic deadline",
-    "A loose connection",
-  ],
-  [
-    "Which workspace sounds inviting?",
-    "A research lab",
-    "A developer studio",
-    "A design room",
-    "A community centre",
-    "A startup office",
-    "A workshop",
-  ],
-  [
-    "A friend opens a café. What would you offer to do?",
-    "Study sales",
-    "Set up ordering",
-    "Design the menu",
-    "Train staff",
-    "Estimate costs",
-    "Choose equipment",
-  ],
-  [
-    "What would you most like to learn from scratch?",
-    "Statistics",
-    "Programming",
-    "Illustration",
-    "Facilitation",
-    "Marketing",
-    "CAD and electronics",
-  ],
-  [
-    "Your team has one day to improve a website. Pick a goal.",
-    "Measure drop-offs",
-    "Speed it up",
-    "Improve the layout",
-    "Interview visitors",
-    "Increase signups",
-    "Test on older phones",
-  ],
-  [
-    "What result feels most rewarding?",
-    "A reliable finding",
-    "A stable service",
-    "An intuitive experience",
-    "Someone learns a skill",
-    "A successful launch",
-    "A machine works",
-  ],
-  [
-    "What would you rather read about?",
-    "A new experiment",
-    "How search works",
-    "Accessible design",
-    "Learning habits",
-    "Why products succeed",
-    "How sensors work",
-  ],
-  [
-    "Which internship project would you choose?",
-    "Forecast demand",
-    "Build an API",
-    "Prototype a mobile screen",
-    "Support new students",
-    "Plan a launch",
-    "Assemble a device",
-  ],
-  [
-    "A college festival has a long queue. What would you investigate?",
-    "Peak arrival times",
-    "Ticket scanning software",
-    "Signs and directions",
-    "Visitor needs",
-    "Staff allocation",
-    "Scanner reliability",
-  ],
-  [
-    "What kind of feedback would you value most?",
-    "Is my evidence strong?",
-    "Is my solution robust?",
-    "Is it easy to use?",
-    "Did people feel heard?",
-    "Did we meet our goal?",
-    "Does it work outside the lab?",
-  ],
-];
-const scale = ["Not yet", "A little", "Fairly confident", "Very confident"];
+import { questions, names } from "./assessment";
+import { specialty } from "./specialties";
+import { related, suggestions, domain } from "./fields";
 function tally(a: number[]) {
   const counts = names.map(() => 0);
-  a.slice(0, 16).forEach((v) => {
-    if (v >= 0) counts[v]++;
+  a.forEach((v) => {
+    if (v >= 0 && v < 6) counts[v]++;
   });
   return counts;
 }
@@ -228,86 +35,34 @@ export function Discover({ profile, state, update, choose }) {
   const responses = info.responses || [];
   const adaptive = info.adaptive || {};
 
-  const prompts = [
-    ...questions,
-    ["How confident are you working with " + names[lead] + "?", ...scale],
-    ["How comfortable are you with spreadsheets or code?", ...scale],
-    [
-      "A workshop has 10 seats and 7 bookings. How many seats remain?",
-      "2",
-      "3",
-      "7",
-      "17",
-    ],
-    [
-      "How would you like to start preparing?",
-      "Guided lessons",
-      "A small project",
-      "Interview practice",
-      "Explore before deciding",
-    ],
-  ];
-  const followUp =
-    ai && i < 16 && validOptions(adaptive[i]) ? adaptive[i] : null;
-  const q = followUp
-    ? [followUp.question, ...followUp.choices]
-    : prompts[i]?.slice();
-  if (q && i === 0 && branch)
-    q[0] =
-      "As a " +
-      branch +
-      " student, what would you most enjoy doing on a free afternoon?";
-  if (q && i > 0 && i < 16 && !followUp && counts[lead]) {
-    const context = names[lead];
-    if (
-      i === 1 &&
-      responses[0] &&
-      /edit|video|animat|motion graphic/i.test(responses[0].answer)
-    ) {
-      q.splice(
-        0,
-        q.length,
-        "When you make a video, what draws you in?",
-        "Finding where viewers lose interest",
-        "Building effects with code",
-        "Designing motion and colour",
-        "Telling a story people relate to",
-        "Planning the production",
-        "Setting up cameras and lights",
-      );
-    } else if (i === 1 || i === 9) {
-      const situations = [
-        "a first-year workshop",
-        "a team under time pressure",
-        "a project for your community",
-        "your first placement",
-      ];
-      q[0] =
-        "Imagine " +
-        situations[Math.floor(i / 4)] +
-        " involving " +
-        context +
-        ". Which part would you choose?";
-      q.splice(
-        1,
-        6,
-        "Study the results",
-        "Build a working tool",
-        "Design the visuals",
-        "Help people use it",
-        "Set goals and priorities",
-        "Test physical equipment",
-      );
-    } else if (i === 3 || i === 7 || i === 11 || i === 15)
-      q[0] =
-        "Thinking about " +
-        (branch || degree) +
-        " and " +
-        context +
-        ", " +
-        q[0].charAt(0).toLowerCase() +
-        q[0].slice(1);
-  }
+  const total = info.discoverySize || (i ? 20 : 24);
+  const prompts = questions;
+  const followUp = ai && validOptions(adaptive[i]) ? adaptive[i] : null;
+  const q =
+    i >= total
+      ? undefined
+      : followUp
+        ? [followUp.question, ...followUp.choices]
+        : prompts[i].slice();
+  const [picks, setPicks] = useState<number[]>([]);
+  const [rating, setRating] = useState(3);
+  const multi = !followUp && (i === 6 || i === 14);
+  const limit = i === 14 ? 3 : 2;
+  const slider = i === 19 && !followUp && total === 24;
+  if (i === 5 && !followUp && total === 24)
+    q.splice(
+      0,
+      q.length,
+      "You can choose one role on a new project. Which sounds better?",
+      "Find out what people need",
+      "Build a working model",
+    );
+  if (slider)
+    q.splice(
+      0,
+      q.length,
+      "How much do you enjoy organising a project, from 1 to 5?",
+    );
   const mira = usePrompt(
     q && !mic && !busy && !other ? q.join(". ") : "",
     "discovery",
@@ -322,6 +77,7 @@ export function Discover({ profile, state, update, choose }) {
   const aliveRef = useRef(true);
   function back(n: number) {
     mira.stop();
+    setPicks([]);
     write("");
     warn("");
     update({
@@ -341,6 +97,7 @@ export function Discover({ profile, state, update, choose }) {
     if (mic || busy) return;
     mira.stop();
     warn("");
+    setPicks([]);
     const next = [...a, n];
     const log = [
       ...a.map(
@@ -355,20 +112,25 @@ export function Discover({ profile, state, update, choose }) {
     const updated: NonNullable<typeof state.learning> = {
       ...info,
       responses: log,
+      discoverySize: total === 24 ? 24 : undefined,
       matches: [],
     };
-    if (ai && text !== "Skipped" && i < 15 && (other.trim() || i % 3 === 0)) {
+    if (
+      ai &&
+      text !== "Skipped" &&
+      (total === 24 ? [3, 9, 15, 19].includes(i) : i < 15 && i % 3 === 0)
+    ) {
       wait(true);
       try {
         const follow = await learn("adapt", {
           student,
           answers: log.slice(-5),
           stage:
-            i < 3
+            i < 4
               ? "interests"
-              : i < 7
+              : i < 10
                 ? "working style"
-                : i < 11
+                : i < 16
                   ? "real-life scenarios"
                   : "career goals",
           previousQuestions: log.map((x) => x.question),
@@ -377,7 +139,7 @@ export function Discover({ profile, state, update, choose }) {
           s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
         if (
           !log.some((x) => normal(x.question) === normal(follow.question)) &&
-          new Set(follow.choices.map(normal)).size === 6
+          validOptions(follow)
         )
           updated.adaptive = { ...adaptive, [i + 1]: follow };
       } catch {
@@ -388,7 +150,11 @@ export function Discover({ profile, state, update, choose }) {
     }
     if (!aliveRef.current) return;
     write("");
-    if (next.length === 20 && ai && log.some((r) => r.answer !== "Skipped")) {
+    if (
+      next.length === total &&
+      ai &&
+      log.some((r) => r.answer !== "Skipped")
+    ) {
       wait(true);
       try {
         updated.matches = (
@@ -412,47 +178,75 @@ export function Discover({ profile, state, update, choose }) {
   function custom() {
     const value = other.trim();
     const tags = [
-      /analys|data|research|math|finance|pattern|number|puzzle/i,
-      /cod|app|software|program|system|comput/i,
-      /design|art|animat|video|edit|draw|visual|creativ/i,
-      /teach|help|people|communicat|care/i,
-      /manage|plan|business|market|lead/i,
-      /hardware|robot|device|machine|circuit/i,
+      /research|analys|science|puzzle|math|evidence/i,
+      /repair|build|physical|device|machine|hands.on|engineer/i,
+      /art|music|creativ|design|film|writ|draw|story/i,
+      /teach|care|help|listen|counsel/i,
+      /lead|business|market|negotiat/i,
+      /detail|record|budget|organis|account/i,
     ];
     answer(
-      i === 18
-        ? /^(3|three)$/i.test(value)
-          ? 1
-          : -1
-        : i >= 16
-          ? -1
-          : tags.findIndex((t) => t.test(value)),
+      tags.findIndex((t) => t.test(value)),
       value,
     );
   }
   const fit = related(profile);
-  const ranked = suggestions(profile)
+  const interestsText = responses
+    .map((r) => r.answer)
+    .join(" ")
+    .toLowerCase();
+  const ranked = (q ? [] : suggestions(profile))
     .map((role) => {
-      const [x, y, z] = paths[role];
+      const f = domain(role)!;
+      const profileCodes = f.code.split("").map(Number);
+      const weights = [
+        7.5, 7.5, 7.5, 7.5, 3.75, 3.75, 3.75, 3.75, 1.25, 1.25, 1.25, 1.25,
+        6.25, 6.25, 6.25, 6.25, 3.75, 3.75, 3.75, 3.75, 1.25, 1.25, 1.25, 1.25,
+      ];
+      const score =
+        a.reduce((sum, n, j) => {
+          const answers =
+            (j === 6 || j === 14) && !adaptive[j]
+              ? responses[j]?.answer
+                  ?.split(", ")
+                  .map((t: string) => prompts[j].indexOf(t) - 1)
+                  .filter((k: number) => k >= 0)
+              : null;
+          const selected = answers?.length ? answers : [n];
+          return (
+            sum +
+            (weights[j] *
+              selected.reduce(
+                (v: number, c: number, k: number) =>
+                  v + ([1, 0.65, 0.3][profileCodes.indexOf(c)] || 0) / (k + 1),
+                0,
+              )) /
+              selected.reduce(
+                (v: number, _: number, k: number) => v + 1 / (k + 1),
+                0,
+              )
+          );
+        }, 0) +
+        (fit.includes(role) ? 10 : 0) +
+        (state.scores[role]?.at(-1) ? 5 : 0);
+      const affinity = interestsText.includes(role.toLowerCase())
+        ? 2
+        : (specialty(role) || "")
+            .toLowerCase()
+            .split(" ")
+            .filter((w) => w.length > 4 && interestsText.includes(w)).length;
       return {
         role,
-        score:
-          3 * counts[x] +
-          2 * counts[y] +
-          counts[z] +
-          (responses.some((r) =>
-            /animation|video|motion graphics/i.test(r.answer),
-          ) && /Motion Graphics|Video Editor/.test(role)
-            ? 5
-            : 0),
-        why: [x, y, z].filter((n) => counts[n]).map((n) => names[n]),
+        score,
+        affinity,
+        why: profileCodes.filter((n) => counts[n]).map((n) => names[n]),
+        f,
       };
     })
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        Number(fit.includes(b.role)) - Number(fit.includes(a.role)),
-    );
+    .sort((a, b) => b.score - a.score || b.affinity - a.affinity);
+  const varied = ranked.filter(
+    (r, i) => ranked.findIndex((t) => t.f === r.f) === i,
+  );
   const keyFor = (role: string) =>
     role
       .toLowerCase()
@@ -465,11 +259,11 @@ export function Discover({ profile, state, update, choose }) {
       role:
         ranked.find((r) => keyFor(r.role) === keyFor(m.role))?.role ?? m.role,
     })),
-    ...ranked.map(({ role, why }) => ({
+    ...varied.map(({ role, why, f }) => ({
       role,
       why: why.join(", ") || "Worth exploring",
-      gap: "",
-      next: "",
+      gap: specialty(role) || f.skills.split(",")[0],
+      next: f.project,
     })),
   ]
     .filter((m) => {
@@ -478,7 +272,7 @@ export function Discover({ profile, state, update, choose }) {
       seen.add(k);
       return true;
     })
-    .slice(0, 6);
+    .slice(0, total === 24 ? 5 : 6);
   const answered = counts.reduce((n, v) => n + v, 0);
   return (
     <div className="studio">
@@ -521,11 +315,15 @@ export function Discover({ profile, state, update, choose }) {
                     : i < 12
                       ? "Scenarios"
                       : i < 16
-                        ? "Career goals"
-                        : "Starting point"}
+                        ? "Strengths"
+                        : i < 20
+                          ? "Career goals"
+                          : "Follow-up"}
               </b>
               <div className="discoveryControls">
-                <small>{i + 1} / 20</small>
+                <small>
+                  {i + 1} / {total}
+                </small>
                 <button
                   type="button"
                   aria-label="Discovery settings"
@@ -565,32 +363,84 @@ export function Discover({ profile, state, update, choose }) {
                 details.
               </small>
             )}
-            <progress max={20} value={i + 1} />
+            <progress max={total} value={i + 1} />
             <h2 aria-live="polite">
               <span className="promptIn" key={i}>
                 {q[0]}
               </span>
             </h2>
-            <div className="answerGrid">
-              {q.slice(1).map((_, j) => {
-                const n = i < 16 && !followUp ? (j + i * 5) % 6 : j;
-                return (
+            {slider ? (
+              <div className="scaleAnswer">
+                <input
+                  aria-label="Enjoyment"
+                  type="range"
+                  min="1"
+                  max="5"
+                  value={rating}
+                  onChange={(e) => setRating(+e.target.value)}
+                />
+                <button
+                  className="primary"
+                  disabled={busy || mic}
+                  onClick={() =>
+                    answer(rating >= 4 ? 5 : -1, rating + " out of 5")
+                  }
+                >
+                  Continue with {rating} / 5
+                </button>
+              </div>
+            ) : (
+              <>
+                <small>
+                  {multi
+                    ? "Select up to " + limit + " in order of preference."
+                    : "Choose one or give your own answer."}
+                </small>
+                <div className="answerGrid">
+                  {q.slice(1).map((_, j) => {
+                    const n = !followUp && q.length === 7 ? (j + i * 5) % 6 : j;
+                    return (
+                      <button
+                        className="choice"
+                        key={q[0] + n}
+                        disabled={mic || busy}
+                        aria-pressed={multi ? picks.includes(n) : undefined}
+                        onClick={() =>
+                          multi
+                            ? setPicks(
+                                picks.includes(n)
+                                  ? picks.filter((v) => v !== n)
+                                  : picks.length < limit
+                                    ? [...picks, n]
+                                    : picks,
+                              )
+                            : answer(followUp?.interests?.[n] ?? n, q[n + 1])
+                        }
+                      >
+                        <span className="letter" aria-hidden>
+                          {String.fromCharCode(65 + j)}
+                        </span>
+                        {multi && picks.includes(n)
+                          ? picks.indexOf(n) + 1 + ". "
+                          : ""}
+                        {q[n + 1]}
+                      </button>
+                    );
+                  })}
+                </div>
+                {multi && (
                   <button
-                    className="choice"
-                    key={q[0] + n}
-                    disabled={mic || busy}
+                    disabled={busy || mic || !picks.length}
+                    className="primary"
                     onClick={() =>
-                      answer(followUp?.interests?.[n] ?? n, q[n + 1])
+                      answer(picks[0], picks.map((n) => q[n + 1]).join(", "))
                     }
                   >
-                    <span className="letter" aria-hidden>
-                      {String.fromCharCode(65 + j)}
-                    </span>
-                    {q[n + 1]}
+                    Confirm choices
                   </button>
-                );
-              })}
-            </div>
+                )}
+              </>
+            )}
             <div className="customAnswer">
               <label>
                 Other answer
@@ -641,17 +491,25 @@ export function Discover({ profile, state, update, choose }) {
               {info.matches?.length
                 ? "Based on your interests, education and answers."
                 : answered
-                  ? "Your strongest interest is " + names[lead] + "."
+                  ? counts.filter((c) => c === counts[lead]).length > 1
+                    ? "Your answers point to several interests."
+                    : "Your strongest interest is " + names[lead] + "."
                   : "Select a career to explore its roadmap."}{" "}
               These suggestions describe interests, not job readiness.
             </p>
-            {a[18] !== -1 && (
-              <p>
-                Practice check · {a[18] === 1 ? "Correct" : "Review"} — 10 seats
-                minus 7 bookings leaves 3.
-              </p>
-            )}
-
+            <div className="interestBars">
+              {names.map((name, k) => (
+                <label key={name}>
+                  {name}
+                  <progress
+                    aria-label={name}
+                    max={Math.max(...counts, 1)}
+                    value={counts[k]}
+                  />
+                  {counts[k]}
+                </label>
+              ))}
+            </div>
             <details>
               <summary>Review answers</summary>
               {responses.map((r, k) => (

@@ -11,6 +11,7 @@ import "./theme.css";
 import "./study.css";
 import "./palette.css";
 import "./journey.css";
+import "./atlas.css";
 export const metadata = {
   icons: {
     icon: (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/skillmirror-mark.svg",

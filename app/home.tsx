@@ -1,3 +1,4 @@
+import { Trophy, LockKeyhole, Medal } from "lucide-react";
 import { Art, Mentor } from "./Enrich";
 
 import { useState } from "react";
@@ -80,7 +81,32 @@ export function Dashboard({
   const saved = state.bookmarks.filter((k) =>
     k.startsWith(active + ":"),
   ).length;
-  const answered = state.discoveryV3.length;
+  const answered = state.discoveryV3.length,
+    totalQuestions = state.learning?.discoverySize || (answered ? 20 : 24);
+  const badges: [string, string, boolean][] = [
+    [
+      "First step",
+      "Finish one lesson",
+      plan.some((d) => d.tasks.length && d.tasks.every((t) => log[t.id])),
+    ],
+    ["Consistent learner", "Keep a seven-day streak", count >= 7],
+    [
+      "Career explorer",
+      "Preview five careers",
+      (state.learning?.recent?.length || 0) >= 5,
+    ],
+    [
+      "Quiz master",
+      "Get ten correct answers",
+      (state.learning?.attempts || []).some((a) => !a.self && a.correct === 10),
+    ],
+    [
+      "Interview ready",
+      "Finish five interviews",
+      (state.learning?.interviewsDone || 0) >= 5,
+    ],
+    ["Milestone achieved", "Complete a roadmap stop", finished > 0],
+  ];
   const onBreak = next && next.d > now;
   const hint = !next
     ? "You finished every task!"
@@ -106,16 +132,16 @@ export function Dashboard({
         <button className="choice journey" onClick={() => tab(3)}>
           <Art id="compass" />
           <span>
-            {answered === 20
+            {answered >= totalQuestions
               ? "View my career matches"
               : answered
                 ? "Continue discovery"
                 : "Discover my ideal career"}
             <small>
-              {answered === 20
-                ? "Compare your six matches"
+              {answered >= totalQuestions
+                ? "Review your matches"
                 : answered
-                  ? answered + " of 20 questions answered"
+                  ? answered + " of " + totalQuestions + " questions answered"
                   : "Find out which jobs fit you"}
             </small>
           </span>
@@ -154,6 +180,34 @@ export function Dashboard({
         </button>
       </div>
       {firstVisit && careers}
+      <details className="atlasBadges">
+        <summary>
+          <Medal size={23} /> Achievements · {badges.filter((x) => x[2]).length}{" "}
+          of {badges.length} earned
+        </summary>
+        <ul>
+          {badges.map(([name, desc, earned]) => (
+            <li key={name} data-earned={earned}>
+              {earned ? <Trophy /> : <LockKeyhole size={18} />}
+              <span>
+                {name}
+                <small>{desc}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        {finished > 0 && (
+          <p>
+            Topics completed ·{" "}
+            {stops
+              .filter((x) => x.finished)
+              .slice(-3)
+              .map((x) => x.name)
+              .join(" · ")}
+          </p>
+        )}
+        <p>Next milestone · {target?.name || "All topics completed"}</p>
+      </details>
       <div className="homeGrid">
         <section className="nextLesson">
           <div className="lessonIntro">

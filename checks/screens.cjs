@@ -183,10 +183,14 @@ console.log(
 );
 assert.match(render(state, 6), /Choose my own career/);
 assert.match(render(state, 3), /free afternoon/);
-for (let index = 0; index < 20; index++) {
+state.learning.discoverySize = 24;
+for (let index = 0; index < 24; index++) {
   state.discoveryV3 = Array(index).fill(0);
-  assert.match(render(state, 3), new RegExp(index + 1 + " / 20"));
+  assert.match(render(state, 3), new RegExp(index + 1 + " / 24"));
 }
+state.discoveryV3 = Array(24).fill(3);
+assert.equal((render(state, 3).match(/data-rank=/g) || []).length, 5);
+delete state.learning.discoverySize;
 state.discoveryV3 = Array(20).fill(0);
 assert.match(render(state, 3), /1\. Data Science/);
 const results = render(

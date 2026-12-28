@@ -131,8 +131,8 @@ export function Landing({
           <button disabled={busy} onClick={signup}>
             <Compass />
             <span>
-              <strong>I’m not sure yet</strong>Answer 20 short questions. See
-              six careers that match your interests.
+              <strong>I’m not sure yet</strong>Answer 24 short questions. See
+              five careers that match your interests.
             </span>
             <ArrowRight />
           </button>

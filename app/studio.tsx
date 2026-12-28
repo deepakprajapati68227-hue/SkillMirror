@@ -128,6 +128,7 @@ type Scores = Record<string, boolean[]>;
 const interviewLength = 10;
 type Turn = { question: string; answer: string };
 export function Studio({
+  completedInterview,
   mode,
   role,
   scores,
@@ -142,6 +143,7 @@ export function Studio({
   mode: number;
   role: string;
   recordPlan: RecordPlan;
+  completedInterview?: () => void;
   updatePlan: (value: RecordPlan, scores: Scores) => void;
   showDay: (d: string) => void;
   scores: Scores;
@@ -398,7 +400,10 @@ export function Studio({
       );
       grade((ok ? "Correct. " : "Expected " + trial[1] + ". ") + trial[2]);
     } else if (!finalQuestion) advance();
-    else grade("Feedback");
+    else {
+      completedInterview?.();
+      grade("Feedback");
+    }
   }
   return (
     <div className={mode === 5 ? "studio mockRoom" : "studio"}>

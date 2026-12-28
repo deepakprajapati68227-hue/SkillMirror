@@ -1,3 +1,5 @@
+import { resourceRoutes } from "./resources.mjs";
+import { studentKey, once } from "./work.mjs";
 import { learning, learningRoutes } from "./learning.mjs";
 import { audioRoutes } from "./audio.mjs";
 import { studentRoutes, career, curriculum } from "./student.mjs";
@@ -18,7 +20,9 @@ const deployedHost =
     : env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL;
 const origin =
   env.APP_ORIGIN?.replace(/\/$/, "") ||
-  (serverless && deployedHost ? "https://" + deployedHost : "http://localhost:" + port);
+  (serverless && deployedHost
+    ? "https://" + deployedHost
+    : "http://localhost:" + port);
 const local = ["http://localhost:" + port, "http://127.0.0.1:" + port].includes(
   origin,
 );
@@ -115,10 +119,29 @@ if (process.argv.includes("--migrate") || process.argv.includes("--accounts")) {
   console.error("DATABASE_URL required");
   process.exit(1);
 }
+api.use(
+  ["/curriculum", "/learn", "/coach", "/lectures", "/resources"],
+  async (req, res, next) => {
+    const secret = req.headers.cookie?.match(
+      /(?:^|; )sm_student=([a-f0-9]{64})(?:;|$)/,
+    )?.[1];
+    if (pool && secret) {
+      const session = await pool
+        .query(
+          "SELECT student_id FROM public.sm_sessions WHERE token_hash=$1 AND expires_at>now()",
+          [hash(secret).toString("hex")],
+        )
+        .catch(() => null);
+      req.studentId = session?.rows[0]?.student_id;
+    }
+    next();
+  },
+);
 api.get("/features", (req, res) =>
   res.json({
     database: !!pool,
     videos: !!env.YOUTUBE_API_KEY,
+    resources: !!(env.TAVILY_API_KEY || env.YOUTUBE_API_KEY),
     discovery: provider("discovery"),
     interview: provider("interview"),
   }),
@@ -129,7 +152,7 @@ const scores = z.record(role, z.array(z.boolean()).max(1000));
 const text = z.string().trim().min(1).max(2500);
 api.post(
   "/lectures",
-  rateLimit({ windowMs: 60000, limit: 4 }),
+  rateLimit({ windowMs: 60000, limit: 15, keyGenerator: studentKey }),
   async (req, res) => {
     const data = z.object({ role, topic: text.max(180) }).safeParse(req.body);
     if (!data.success) return res.sendStatus(400);
@@ -140,7 +163,7 @@ api.post(
         type: "video",
         safeSearch: "strict",
         videoEmbeddable: "true",
-        maxResults: "4",
+        maxResults: "10",
         q: data.data.role + " " + data.data.topic + " tutorial",
       });
       const result = await fetch(
@@ -186,19 +209,27 @@ const input = z.discriminatedUnion("task", [
     preferences: z.array(z.string().max(200)).min(1).max(32),
     scores,
   }),
-  z.object({
-    task: z.literal("interview"),
-    role,
-    question: text.optional(),
-    answer: text.optional(),
-    followUp: text.optional(),
-    reply: text.optional(),
-    transcript: z.array(z.object({ question: text, answer: text })).length(10).optional(),
-  }).refine(v => !!v.transcript || !!(v.question && v.answer && v.followUp && v.reply)),
+  z
+    .object({
+      task: z.literal("interview"),
+      role,
+      question: text.optional(),
+      answer: text.optional(),
+      followUp: text.optional(),
+      reply: text.optional(),
+      transcript: z
+        .array(z.object({ question: text, answer: text }))
+        .length(10)
+        .optional(),
+    })
+    .refine(
+      (v) =>
+        !!v.transcript || !!(v.question && v.answer && v.followUp && v.reply),
+    ),
 ]);
 api.post(
   "/coach",
-  rateLimit({ windowMs: 60000, limit: 8 }),
+  rateLimit({ windowMs: 60000, limit: 12, keyGenerator: studentKey }),
   async (req, res) => {
     const data = input.safeParse(req.body);
     if (!data.success) return res.sendStatus(400);
@@ -221,6 +252,7 @@ const settings = z.object({
   days: z.array(z.number().int().min(0).max(6)).min(1).max(7),
 });
 learningRoutes(api);
+resourceRoutes(api, pool);
 const snapshot = z.object({
   learning: learning.optional(),
   answers: picks,

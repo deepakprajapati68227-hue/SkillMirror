@@ -212,13 +212,13 @@ export default function Mira({
             {pending && (
               <>
                 <p className="mine">{pending}</p>
-                <p role="status">Thinking…</p>
+                <p className="miraThinking" role="status">Thinking…</p>
               </>
             )}
             {ai &&
               !pending &&
               [
-                "Explain this topic with an example",
+                "Explain this topic with an example", "Explain it another way using an everyday analogy",
                 "Suggest a small project",
                 page === "Mock interview"
                   ? "How can I improve my interview answer?"

@@ -1,4 +1,6 @@
 "use client";
+import { Explore } from "./Explorer";
+import { AshaPortrait } from "./AshaPortrait";
 import { Practice } from "./Practice";
 import { Flight } from "./Playground";
 import { stopsFor } from "./road";
@@ -39,15 +41,7 @@ import {
   studyPlan,
   reschedule,
 } from "./plan";
-import {
-  Portal,
-  Bar,
-  Explore,
-  install,
-  Course,
-  State,
-  originals,
-} from "./portal";
+import { Portal, Bar, install, Course, State, originals } from "./portal";
 import { Discover } from "./survey";
 const format = (s: string) =>
   date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -170,7 +164,13 @@ function Workspace({ user, state, update, end, start }) {
   const first = Math.min(Math.max(i - 2, 0), Math.max(0, plan.length - 7));
   return (
     <>
-      <Bar name={profile.name} view={view} go={tab} end={end} />
+      <Bar
+        name={profile.name}
+        isDemo={user.id === "demo"}
+        view={view}
+        go={tab}
+        end={end}
+      />
       <Mira
         key={active}
         role={active}
@@ -245,6 +245,7 @@ function Workspace({ user, state, update, end, start }) {
           </>
         ) : view === 7 ? (
           <Explore
+            update={update}
             key={suggestion}
             initialTitle={suggestion}
             profile={profile}
@@ -253,7 +254,10 @@ function Workspace({ user, state, update, end, start }) {
           />
         ) : view === 9 ? (
           <section className="hub">
-            <h1>My profile</h1>
+            <h1 style={{ display: "flex", alignItems: "center", gap: 16 }}>
+              {user.id === "demo" && <AshaPortrait size={80} />}
+              My profile
+            </h1>
             {Object.entries({
               ...profile,
               email: user.email || "Demo profile",
@@ -305,8 +309,7 @@ function Workspace({ user, state, update, end, start }) {
             state={state}
             update={update}
             choose={(role) => {
-              if (Object.hasOwn(catalog, role)) choose(role);
-              else {
+              {
                 tab(7);
                 suggest(role);
               }
@@ -314,6 +317,15 @@ function Workspace({ user, state, update, end, start }) {
           />
         ) : view === 4 || view === 5 ? (
           <Studio
+            completedInterview={() =>
+              update({
+                ...state,
+                learning: {
+                  ...state.learning,
+                  interviewsDone: (state.learning?.interviewsDone || 0) + 1,
+                },
+              })
+            }
             job={target?.fit}
             prepare={(text) => prepare({ text })}
             key={view + active}

@@ -28,6 +28,10 @@ export type Job = {
   due?: string;
 };
 export type Learning = {
+  recent?: string[];
+  favourites?: string[];
+  discoverySize?: number;
+  interviewsDone?: number;
   personalised?: boolean;
   attempts?: Attempt[];
   responses?: { question: string; answer: string }[];

@@ -1,4 +1,5 @@
 "use client";
+import { Reader } from "./ResourceShelf";
 import { Art } from "./Enrich";
 import { Wordmark } from "./showcase";
 
@@ -36,7 +37,7 @@ import {
 import { catalog } from "./catalog";
 import { day } from "./plan";
 import type { RecordPlan } from "./plan";
-import { suggestions } from "./survey";
+
 const Replay = createContext<() => void>(() => {});
 export const originals = Object.keys(catalog);
 export type Course = {
@@ -223,12 +224,15 @@ function ThemeSwitch() {
   );
 }
 
+import { AshaPortrait } from "./AshaPortrait";
 export function Bar({
+  isDemo = false,
   view,
   go,
   end,
   name,
 }: {
+  isDemo?: boolean;
   view: number;
   go: (i: number) => void;
   end: () => void;
@@ -257,7 +261,7 @@ export function Bar({
         <ThemeSwitch />
         {name ? (
           <button className="who" onClick={() => jump(9)}>
-            <UserRound size={18} />
+            {isDemo ? <AshaPortrait size={32} /> : <UserRound size={18} />}
             {name.split(" ")[0]}
           </button>
         ) : (
@@ -492,7 +496,9 @@ export function Portal({
           </div>
         )}
         <Replay.Provider value={() => showTour(true)}>
-          {children(user, state, update, end, 6)}
+          <Reader.Provider value={{ id: user.id, level: user.profile.level }}>
+            {children(user, state, update, end, 6)}
+          </Reader.Provider>
           {tour && (
             <Tutorial
               isDemo={user.id === "demo"}
@@ -621,170 +627,5 @@ export function Portal({
         )}
       </main>
     </>
-  );
-}
-export function Explore({
-  profile,
-  choose,
-  state,
-  initialTitle = "",
-}: {
-  initialTitle?: string;
-  profile: User["profile"];
-  choose: (role: string, c?: Course) => void;
-  state: State;
-}) {
-  const [q, type] = useState(initialTitle),
-    [busy, wait] = useState(false),
-    [error, warn] = useState("");
-  const choices = [
-    ...new Set([...Object.keys(catalog), ...suggestions(profile)]),
-  ];
-  const current =
-    choices.find((r) => r.toLowerCase() === q.trim().toLowerCase()) || q.trim();
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  const [category, filter] = useState("All");
-  const categories = [
-    [
-      "Data",
-      /data|analytics|machine learning|artificial intelligence/i,
-      "bar_chart",
-    ],
-    ["Design", /design|motion|creative|video|animat/i, "lightbulb"],
-    ["Engineering", /robot|mechanical|electrical|civil|hardware/i, "compass"],
-    [
-      "Technology",
-      /engineer|developer|software|cloud|tech|security/i,
-      "backpack",
-    ],
-    ["Business", /product|business|marketing|manager|finance/i, "memo"],
-  ] as const;
-  function field(role: string) {
-    return categories.find(([, pattern]) => pattern.test(role));
-  }
-  const examples = {
-    Data: "Find patterns and explain what the numbers mean.",
-    Technology: "Build, test and maintain digital systems.",
-    Engineering: "Design and test physical systems.",
-    Design: "Turn ideas into visuals and experiences.",
-    Business: "Plan products, teams and business decisions.",
-    Other: "Explore the skills and projects for this role.",
-  };
-  async function start(role: string) {
-    if (busy) return;
-    if (Object.hasOwn(catalog, role)) return choose(role);
-    if (
-      !/^[\p{L}\p{N}][\p{L}\p{N} .+#&'()\/-]{1,69}$/u.test(role) ||
-      role in Object.prototype
-    )
-      return warn("Enter a career title between 2 and 70 characters.");
-    wait(true);
-    warn("");
-    try {
-      const { course } = await api("curriculum", {
-        role,
-        level: profile.level,
-      });
-      if (mounted.current) choose(role, course);
-    } catch {
-      warn(
-        "Could not build this path. Try a different title or open a saved path.",
-      );
-    } finally {
-      wait(false);
-    }
-  }
-  return (
-    <section className="hub explorer">
-      <div className="exploreSky">
-        <h1>Explore careers</h1>
-        <p>Choose a path or enter a job title to build a new roadmap.</p>
-      </div>
-      <small>
-        New paths use your career title and skill level for AI planning. Leave
-        out personal details.
-      </small>
-      <form
-        className="actions"
-        onSubmit={(e) => {
-          e.preventDefault();
-          start(current);
-        }}
-      >
-        <input
-          aria-label="Career title"
-          maxLength={70}
-          value={q}
-          onChange={(e) => {
-            type(e.target.value);
-            filter("All");
-          }}
-          placeholder="Try Robotics Engineer or Product Designer"
-        />
-        <button className="primary" disabled={!current || busy}>
-          {Object.hasOwn(catalog, current) ? "Open path" : "Build AI roadmap"}
-        </button>
-      </form>
-      {busy && (
-        <p role="status">
-          Preparing 12 modules, practice questions and an interview…
-        </p>
-      )}
-      {error && <p role="alert">{error}</p>}
-      <div className="filters" role="group" aria-label="Career categories">
-        {["All", ...categories.map(([name]) => name), "Other"].map((c) => (
-          <button
-            key={c}
-            aria-pressed={category === c}
-            onClick={() => filter(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      <div className="careerShelf">
-        {choices
-          .filter(
-            (x) =>
-              (category === "All" || (field(x)?.[0] ?? "Other") === category) &&
-              x.toLowerCase().includes(q.trim().toLowerCase()),
-          )
-          .map((r) => (
-            <button
-              className="choice"
-              key={r}
-              disabled={busy}
-              onClick={() => start(r)}
-            >
-              <Art id={field(r)?.[2] ?? "open_book"} />
-              <span>
-                {r}
-                <br />
-                <small>
-                  {catalog[r]
-                    ?.slice(0, 2)
-                    .map(([name]) => name)
-                    .join(" · ") || examples[field(r)?.[0] ?? "Other"]}
-                </small>
-                <br />
-                <small>
-                  {originals.includes(r)
-                    ? "Ready to study"
-                    : state.courses[r]
-                      ? "Your saved roadmap"
-                      : "Build a roadmap"}
-                </small>
-              </span>
-              <ChevronRight />
-            </button>
-          ))}
-      </div>
-    </section>
   );
 }

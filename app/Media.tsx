@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { BookOpen, PlayCircle } from "lucide-react";
 import { catalog } from "./catalog";
+import { ResourceShelf } from "./ResourceShelf";
 import clips from "./videos.json";
 import { Sources } from "./Enrich";
-import { useFeature } from "./remote";
-import { asset } from "./showcase";
 
 const builtIn = Object.keys(catalog);
 // These direct lessons also work for roadmaps saved before resource selection.
@@ -53,7 +52,10 @@ const sequence = [
 ];
 const matches: [RegExp, number][] = [
   [/react (hooks|state)/i, 42],
-  [/react\b/i, 29],
+  [
+    /\breact(?:\.js| hooks| components| state| development| fundamentals| basics)\b/i,
+    29,
+  ],
   [/fastapi/i, 30],
   [/streamlit/i, 31],
   [/sql window/i, 33],
@@ -69,16 +71,13 @@ const matches: [RegExp, number][] = [
   [/machine learning/i, 18],
   [/cross.validation/i, 27],
   [/linear regression/i, 28],
-  [/missing values/i, 21],
+  [/pandas.*missing values/i, 21],
   [/pandas/i, 20],
   [/ci\/cd/i, 15],
   [/probability/i, 17],
-  [/conditionals/i, 1],
-  [/\bloops\b/i, 2],
-  [
-    /intro(duction)? to programming|programming (basics|fundamentals)|hello world|variables and data types|python/i,
-    0,
-  ],
+  [/python.*conditionals/i, 1],
+  [/python.*loops/i, 2],
+  [/python (basics|fundamentals)|hello world in python/i, 0],
 ];
 export function video(role: string, n: number) {
   const [topic, source, ...goals] = catalog[role][n];
@@ -87,18 +86,8 @@ export function video(role: string, n: number) {
     const extra = additional.find(([pattern]) => pattern.test(topic));
     if (extra) return [extra[1], extra[2], extra[3], extra[4]];
   }
-  const selected = source.startsWith("clip:") ? Number(source.slice(5)) : -1;
-  const fallback =
-    matches.find(([pattern]) => pattern.test(topic)) ??
-    matches.find(([pattern]) => pattern.test(goals.join(" ")));
-  return (
-    clips[fixed ?? fallback?.[1] ?? (clips[selected] ? selected : -1)] ?? [
-      topic,
-      "",
-      "",
-      "",
-    ]
-  );
+  const fallback = matches.find(([pattern]) => pattern.test(topic));
+  return clips[fixed ?? fallback?.[1] ?? -1] ?? [topic, "", "", ""];
 }
 const readings: [RegExp, string][] = [
   [
@@ -122,41 +111,6 @@ const readings: [RegExp, string][] = [
     "https://www.blackmagicdesign.com/products/davinciresolve/training",
   ],
 ];
-const cache = new Map<string, Promise<string[]>>();
-function lookup(role: string, topic: string) {
-  const key = JSON.stringify({ role, topic: topic.slice(0, 180) });
-  if (!cache.has(key)) {
-    cache.set(
-      key,
-      fetch(asset("api/lectures"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: key,
-      })
-        .then(async (r) => {
-          if (!r.ok) throw Error();
-          const { videos } = await r.json();
-          const words = topic
-            .toLowerCase()
-            .split(/\W+/)
-            .filter((w) => w.length > 3);
-          const rank = (v: { title: string }) =>
-            words.filter((w) => v.title.toLowerCase().includes(w)).length;
-          const v = videos.sort(
-            (a: { title: string }, b: { title: string }) => rank(b) - rank(a),
-          )[0];
-          if (!v || !rank(v) || !/^[\w-]{11}$/.test(v.id)) throw Error();
-          return [v.title, v.id, v.channel, ""];
-        })
-        .catch(() => {
-          cache.delete(key);
-          return [];
-        }),
-    );
-  }
-  return cache.get(key)!;
-}
-
 export function Media({
   role,
   n,
@@ -169,42 +123,16 @@ export function Media({
   const [topic, source] = catalog[role][n];
   const focus = objective ? topic + " " + objective : topic;
   const base = video(role, n);
-  const enabled = useFeature("videos");
-  const [remote, set] = useState<string[]>([]);
-  const [loading, wait] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [play, show] = useState(false);
-  const container = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let current = true;
-    set([]);
-    wait(false);
-    const section = container.current?.closest("details");
-    function findLecture() {
-      if (base[1] || !enabled || (section && !section.open)) return;
-      wait(true);
-      lookup(role, focus).then((v) => {
-        if (current) {
-          set(v);
-          wait(false);
-        }
-      });
-    }
-    findLecture();
-    section?.addEventListener("toggle", findLecture);
-    return () => {
-      section?.removeEventListener("toggle", findLecture);
-      current = false;
-    };
-  }, [role, focus, enabled, base[1]]);
-  const [name, id, author, publisher] = remote.length ? remote : base;
+  const [name, id, author, publisher] = base;
   const direct = readings.find(([pattern]) => pattern.test(focus))?.[1];
   const baseGuide = builtIn.includes(role)
     ? "https://" + source
     : direct || publisher;
   const guide = baseGuide;
   return (
-    <div className="media" ref={container}>
+    <div className="media">
       {id && (
         <button
           className="videoPick"
@@ -236,13 +164,13 @@ export function Media({
           Read guide
         </a>
       )}
-      {!id && (
-        <small role="status">
-          {loading
-            ? "Finding a lecture…"
-            : "No recommended video for this topic yet."}
-        </small>
-      )}
+      <ResourceShelf
+        key={role + focus}
+        role={role}
+        topic={focus.slice(0, 180)}
+        baseId={id}
+        guide={guide}
+      />
       <Sources key={focus} role={role} topic={focus} />
       {id && (
         <dialog className="movie" ref={dialog} onClose={() => show(false)}>
