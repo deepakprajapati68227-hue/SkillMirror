@@ -390,6 +390,17 @@ const fields = {
   level: "Skill level",
   goal: "Career goal",
 };
+const resumeKey = "skillmirror.tab.v1";
+export function rememberPage(id: string, view: number) {
+  try {
+    sessionStorage.setItem(resumeKey, JSON.stringify({ id, view }));
+  } catch {}
+}
+function clearPage() {
+  try {
+    sessionStorage.removeItem(resumeKey);
+  } catch {}
+}
 export function Portal({
   children,
 }: {
@@ -402,6 +413,7 @@ export function Portal({
   ) => ReactNode;
 }) {
   const [screen, show] = useState(0),
+    [start, setStart] = useState(6),
     [tour, showTour] = useState(false),
     [user, set] = useState<User>(),
     [state, put] = useState<State>(),
@@ -411,7 +423,9 @@ export function Portal({
   const queue = useRef(Promise.resolve()),
     rev = useRef(0),
     broken = useRef(false);
-  function enter(u: User, onboarding = false) {
+  function enter(u: User, onboarding = false, view = 6) {
+    setStart(view);
+    rememberPage(u.id, view);
     showTour(onboarding);
     window.scrollTo(0, 0);
     rev.current = u.revision;
@@ -422,12 +436,35 @@ export function Portal({
     warn("");
   }
   useEffect(() => {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(resumeKey) || "null");
+    } catch {}
+    const view =
+      Number.isInteger(saved?.view) &&
+      saved.view >= 0 &&
+      saved.view < labels.length
+        ? saved.view
+        : 6;
+    if (saved?.id === "demo") {
+      enter(demo, false, view);
+      wait(false);
+      return;
+    }
+    let cancelled = false;
     api("student")
       .then((u) => {
-        if (u) enter(u);
+        if (cancelled) return;
+        if (u) enter(u, false, u.id === saved?.id ? view : 6);
+        else clearPage();
       })
       .catch(() => {})
-      .finally(() => wait(false));
+      .finally(() => {
+        if (!cancelled) wait(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
   function go(i: number) {
     warn("");
@@ -479,6 +516,7 @@ export function Portal({
         statusText("Log out failed. Please retry.");
         return;
       }
+    clearPage();
     set(undefined);
     put(undefined);
     show(0);
@@ -497,7 +535,7 @@ export function Portal({
         )}
         <Replay.Provider value={() => showTour(true)}>
           <Reader.Provider value={{ id: user.id, level: user.profile.level }}>
-            {children(user, state, update, end, 6)}
+            {children(user, state, update, end, start)}
           </Reader.Provider>
           {tour && (
             <Tutorial

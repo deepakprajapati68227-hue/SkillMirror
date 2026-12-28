@@ -770,7 +770,8 @@ body:has(dialog[open]) {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #ffdda2;
   min-height: 0;
 }
 .projectSteps {
@@ -1110,5 +1111,76 @@ body:has(dialog[open]) {
     .drawer > div > button:hover {
       transform: translateX(3px);
     }
+  }
+}
+
+.cafeQuiz,
+.cafeChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.cafeQuiz {
+  padding: clamp(18px, 3vw, 36px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin-top: 18px;
+}
+.cafeQuiz h3,
+.cafeQuiz p {
+  margin: 0 0 8px;
+}
+.cafeChoices button {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  text-align: left;
+  justify-content: stretch;
+  white-space: normal;
+  color: inherit;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.cafeChoices button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+.cafeChoices button > i {
+  background: var(--line);
+  height: 9px;
+  border-radius: 8px;
+}
+.cafeChoices i i {
+  height: 100%;
+  display: block;
+  background: #26947a;
+  border-radius: inherit;
+}
+.cafeChoices button:first-child i i {
+  background: #e56339;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cafeChoices button[aria-pressed="true"] i i {
+    transform-origin: left;
+    animation: cafeGrow 0.5s ease-out;
+  }
+  @keyframes cafeGrow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+@media (max-width: 780px) {
+  .cafeQuiz {
+    grid-template-columns: 1fr;
+  }
+  .cafeChoices {
+    gap: 10px;
+  }
+  .cafeChoices button {
+    padding: 12px;
   }
 }

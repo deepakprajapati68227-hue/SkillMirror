@@ -1,6 +1,6 @@
 import { Wordmark, Project, Library, Questions } from "./showcase";
 import { FeatureTour } from "./FeatureTour";
-import { DuplicateGame, Rover } from "./Playground";
+import { DuplicateGame } from "./Playground";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -24,10 +24,10 @@ const paths = [
     "Explain a change in hiring",
   ],
   [
-    "Robotics",
-    "Read a distance sensor",
-    "Simulate a moving robot",
-    "Test an obstacle detector",
+    "Digital Marketing",
+    "Choose a café audience",
+    "Design a social media post",
+    "Count visits from each post",
   ],
   [
     "UX Design",
@@ -45,7 +45,7 @@ export function Landing({
   demo: () => void;
   busy: boolean;
 }) {
-  const [sample, pick] = useState(0);
+  const [sample, pick] = useState(1);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -147,14 +147,18 @@ export function Landing({
         </div>
       </section>
       <Project signup={signup} busy={busy} />
-      <Rover />
       <section
         className="story"
         aria-label="A sample Data Analysis learning journey"
       >
         <div className="chapter" data-reveal>
           <div className="copy">
-            <h2>Can you spot the repeats?<span className="smEmoji" aria-hidden="true">🔎</span></h2>
+            <h2>
+              Can you spot the repeats?
+              <span className="smEmoji" aria-hidden="true">
+                🔎
+              </span>
+            </h2>
             <p>Five applications came in. How many people applied?</p>
             <p>
               In Data Analysis, a wrong answer adds a short lesson to your plan.
@@ -240,7 +244,12 @@ export function Landing({
       </section>
       <Questions />
       <section className="finish" data-reveal>
-        <h2>Take your first step.<span className="smEmoji" aria-hidden="true">🌱</span></h2>
+        <h2>
+          Take your first step.
+          <span className="smEmoji" aria-hidden="true">
+            🌱
+          </span>
+        </h2>
         <p>Save your plan and pick up where you left off on any device.</p>
         <button className="primary" onClick={signup} disabled={busy}>
           Create account <ArrowRight size={18} />

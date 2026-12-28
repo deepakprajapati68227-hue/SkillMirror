@@ -60,7 +60,7 @@ assert.match(landing, /id="feature-tour"/);
 require("./tour.cjs");
 assert.match(landing, /Demo Account/);
 assert.match(landing, /Find the two repeat entries/);
-assert.match(landing, /Can you park the rover/);
+assert.match(landing, /Which post brought in more customers/);
 const { runModel } = require("../app/Playground.tsx");
 for (const [speed, point] of [
   [10, 20],
@@ -72,7 +72,7 @@ for (const [speed, point] of [
 }
 assert.equal(runModel(30, 10, 20).gap, 0);
 assert.match(landing, /Sample interview/);
-assert.match(landing, /robotics-workbench.webp/);
+assert.match(landing, /cafe-poster.svg/);
 assert.match(landing, /skillmirror-logo.svg/);
 assert.match(landing, /Before you start/);
 assert.match(landing, /Explore the library/);

@@ -24,30 +24,73 @@ export function Wordmark() {
 
 const stages = [
   [
-    "Observe",
-    "Measure a distance",
-    "Compare three sensor readings with a ruler. How close are they?",
-    "A table of measurements",
+    "Plan",
+    "Who’s nearby at 3 pm?",
+    "Classes just ended. Think of two friends looking for a place to catch up before their bus arrives.",
+    "A student audience",
   ],
   [
-    "Build",
-    "Give the rover a rule",
-    "Make a virtual rover stop before it hits a wall. How much space should it leave?",
-    "A working simulation",
+    "Design",
+    "Give them a reason to stop by",
+    "Make a post in Canva. Show two coffees and make the offer and time easy to spot.",
+    "A café poster",
   ],
   [
-    "Test",
-    "Try a new angle",
-    "Turn the rover slightly. Does it still stop in time?",
-    "A short test report",
+    "Share",
+    "Try two captions",
+    "Post A says “Coffee break?” Post B says “Bring a friend for a free coffee.” Give each a different offer code.",
+    "Two posts to compare",
   ],
   [
-    "Explain",
-    "Tell the project story",
-    "Explain what worked, what surprised you and what you would change.",
-    "A project walkthrough",
+    "Check",
+    "Count visits, not just likes",
+    "Ask the cashier to tally the codes. Each code used at the café counts as one visit.",
+    "A campaign report",
   ],
 ];
+function CampaignQuiz() {
+  const [answer, pick] = useState("");
+  return (
+    <div className="cafeQuiz">
+      <div>
+        <h3>Which post brought in more customers?</h3>
+        <p>
+          Each offer code was used once per visit. Pick a post to see how it
+          did.
+        </p>
+        <div aria-live="polite">
+          {answer && (
+            <strong>
+              {answer === "B"
+                ? "Correct! Post B brought in three times as many visits."
+                : "Post A got more likes, but Post B brought in 12 more visits."}
+            </strong>
+          )}
+        </div>
+      </div>
+      <div className="cafeChoices">
+        {[
+          ["A", 96, 6],
+          ["B", 54, 18],
+        ].map(([id, likes, visits]) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={answer === id}
+            onClick={() => pick(String(id))}
+          >
+            <b>Post {id}</b>
+            <span>♥ {likes} likes</span>
+            <span>{visits} visits</span>
+            <i aria-hidden="true">
+              <i style={{ width: (Number(visits) / 18) * 100 + "%" }} />
+            </i>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 export function Project({
   signup,
   busy,
@@ -60,8 +103,11 @@ export function Project({
   return (
     <section data-reveal className="projectStory">
       <div className="projectIntro">
-        <h2>What could you build?</h2>
-        <p>Try this robot project. Pick a step to see what you’d do.</p>
+        <h2>Launch a café campaign</h2>
+        <p>
+          Help a café near campus fill its quiet afternoons. Pick a step to get
+          started.
+        </p>
       </div>
       <div className="bench">
         <img
@@ -69,8 +115,8 @@ export function Project({
           decoding="async"
           width="1200"
           height="800"
-          src={asset("robotics-workbench.webp")}
-          alt="A two-wheeled rover with a distance sensor beside a sketch of its test route"
+          src={asset("cafe-poster.svg")}
+          alt="Campus Café poster. Buy one coffee, get one free on weekdays from 3 to 5 pm."
         />
         <div className="projectSteps">
           <div role="group" aria-label="Sample project stages">
@@ -99,6 +145,7 @@ export function Project({
           </button>
         </div>
       </div>
+      <CampaignQuiz />
     </section>
   );
 }

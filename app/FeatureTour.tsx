@@ -37,8 +37,8 @@ const scenes = [
   ],
   [
     "Lessons & projects",
-    "Build something that moves.",
-    "Watch a lesson, save a guide and try a project. Start small by teaching a rover when to stop.",
+    "Bring people into a café.",
+    "Watch a lesson, save a guide and try a project. Create a post for a café near campus.",
   ],
   [
     "Ask Mira",
@@ -95,17 +95,17 @@ function Scene({ index }: { index: number }) {
         <div className="ftSample ftDiscover">
           <div className="ftChat">
             <Mark />
-            What do you like building?
+            What do you enjoy doing?
           </div>
           <div className="ftReply ftCue" style={delay(0.65)}>
-            <Mic size={16} /> Little robots that move.
+            <Mic size={16} /> Making posts for local shops.
           </div>
           <div className="ftMatch ftCue" style={delay(1.6)}>
             <small>Career matches</small>
             {[
-              "Robotics Engineer",
-              "Mechanical Design Engineer",
-              "Electronics Engineer",
+              "Digital Marketing Specialist",
+              "Social Media Manager",
+              "Copywriter",
             ].map((s, i) => (
               <div key={s} className="ftRank" style={delay(2 + i * 0.28)}>
                 <b>{i + 1}</b>
@@ -141,7 +141,7 @@ function Scene({ index }: { index: number }) {
               strokeLinecap="round"
             />
           </svg>
-          {["Read a sensor", "Write a stop rule", "Test the rover"].map(
+          {["Pick an audience", "Design a post", "Track visits"].map(
             (label, i) => (
               <div
                 key={label}
@@ -160,13 +160,13 @@ function Scene({ index }: { index: number }) {
         <div className="ftPhoto">
           <img
             loading="lazy"
-            src={asset("robotics-workbench.webp")}
-            alt="A rover with a distance sensor on a workbench"
+            src={asset("cafe-poster.svg")}
+            alt="A café poster offering two coffees for the price of one"
           />
           <div className="ftFilmLabel">
             <Play fill="currentColor" size={17} />
             <div>
-              <small>Robotics project</small>Test an obstacle detector
+              <small>Café campaign</small>Design a coffee offer
             </div>
             <Bookmark size={18} />
           </div>
@@ -180,10 +180,10 @@ function Scene({ index }: { index: number }) {
             Mira · Study mentor
           </div>
           <div className="ftReply ftCue" style={delay(0.5)}>
-            How can I test my stop rule?
+            How can I track café visits?
           </div>
           <div className="ftBubble ftCue" style={delay(1.25)}>
-            Try three distances. What happens right at the limit?
+            Give each post its own code. Count how often customers use it.
           </div>
           <div className="ftChat ftCue" style={delay(2.3)}>
             <Volume2 size={18} />
@@ -195,10 +195,8 @@ function Scene({ index }: { index: number }) {
       return (
         <div className="ftSample">
           <small>Daily quiz · 10 of 10</small>
-          <strong>
-            Stop at 20 cm or less. Which test catches a missed boundary?
-          </strong>
-          {["21 cm", "20 cm", "19 cm"].map((answer, i) => (
+          <strong>Which number shows how many customers used the offer?</strong>
+          {["Likes", "Codes redeemed", "Views"].map((answer, i) => (
             <div
               key={answer}
               className={i === 1 ? "ftOption ftRight" : "ftOption"}
@@ -240,10 +238,10 @@ function Scene({ index }: { index: number }) {
         <div className="ftSample">
           <div className="ftChat">
             <BriefcaseBusiness size={18} />
-            Robotics Intern
+            Digital Marketing Intern
           </div>
-          <div className="ftScan">Python · Sensors · Motor control</div>
-          {["Python", "Sensors", "Motor control"].map((skill, i) => (
+          <div className="ftScan">Canva · Copywriting · Analytics</div>
+          {["Canva", "Copywriting", "Analytics"].map((skill, i) => (
             <div
               key={skill}
               className="ftLine ftCue"
@@ -266,11 +264,11 @@ function Scene({ index }: { index: number }) {
             Resume · Projects
           </div>
           <div className="ftPaper">
-            <small>Robotics project</small>
-            <div className="ftStrike">Worked on a robot.</div>
+            <small>Café campaign</small>
+            <div className="ftStrike">Helped promote a café.</div>
             <strong className="ftCue" style={delay(1.45)}>
-              Programmed a rover to stop at 20 cm and tested it at three
-              distances.
+              Compared two café posts using offer codes. One brought in 18
+              visits, the other 6.
             </strong>
           </div>
           <div className="ftHint ftCue" style={delay(2.5)}>
@@ -290,7 +288,9 @@ function Scene({ index }: { index: number }) {
           </div>
           <div>
             <small>Project interview</small>
-            <strong>What did your rover do at exactly 20 cm?</strong>
+            <strong>
+              Which post brought in more customers? How do you know?
+            </strong>
             <div className="ftHint ftCue" style={delay(1.35)}>
               <Camera size={16} /> Camera off
             </div>
@@ -308,7 +308,7 @@ function Scene({ index }: { index: number }) {
             Application tracker
           </div>
           <div className="ftPaper">
-            <small>Robotics Intern</small>
+            <small>Digital Marketing Intern</small>
             {["Saved", "Applied", "Interviewing"].map((s, i) => (
               <div
                 key={s}

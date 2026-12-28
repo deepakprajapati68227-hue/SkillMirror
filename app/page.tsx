@@ -8,7 +8,7 @@ import { Burst } from "./Playground";
 import { Study, PathDial } from "./Study";
 import { activityName } from "./activities";
 import Mira from "./Mira";
-import { labels } from "./portal";
+import { labels, rememberPage } from "./portal";
 import { Revision, Weekly } from "./Revision";
 import { Jobs, Focus } from "./Jobs";
 import type { Job } from "./learning";
@@ -101,6 +101,7 @@ function Workspace({ user, state, update, end, start }) {
     aim(undefined);
     filterSaved(false);
     prepare(null);
+    rememberPage(user.id,n);
     setView(n);
     select("");
     search("");

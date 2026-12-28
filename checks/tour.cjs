@@ -108,7 +108,7 @@ for (let i = 0; i < 10; i++) {
   scenes.add(current());
   const html = renderToStaticMarkup(render());
   assert.match(html, /Sample screen for/);
-  if (i === 2) assert.match(html, /robotics-workbench.webp/);
+  if (i === 2) assert.match(html, /cafe-poster.svg/);
   if (i === 8) {
     assert.match(html, /Loading Nia/);
     assert.doesNotMatch(html, /interviewer\.webp/);
